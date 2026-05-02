@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriCoach Pro — Base Complète 300+ Aliments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF8F4;--warm:#F3EEE5;--gold:#C49A4A;--gold-light:#EDD99A;
+  --brown:#7A5230;--dark:#1E1610;--green:#3D6B4A;--green-light:#E8F2EB;
+  --red:#B85540;--red-light:#FAEDEA;--blue:#3A5F8A;--blue-light:#E8EFF8;
+  --orange:#C47A2A;--orange-light:#FDF0E0;
+  --text:#2E2418;--muted:#8A7A68;--border:#E5DDD0;
+  --shadow:0 2px 18px rgba(30,22,16,.09);--radius:16px;--rsm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;font-size:14px}
+.app{display:flex;min-height:100vh}
+/* SIDEBAR */
+.sidebar{width:250px;min-width:250px;background:var(--dark);padding:22px 0;display:flex;flex-direction:column;position:fixed;height:100vh;top:0;left:0;z-index:100;transition:transform .3s;overflow-y:auto}
+.main{margin-left:250px;flex:1}
+.logo{padding:0 20px 20px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+.logo h1{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:21px;font-weight:700}
+.logo .sub{color:rgba(255,255,255,.3);font-size:10.5px;margin-top:1px}
+.profil-chip{margin-top:10px;background:rgba(196,154,74,.1);border:1px solid rgba(196,154,74,.2);border-radius:8px;padding:8px 11px;font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.7}
+.profil-chip strong{color:var(--gold)}
+.nav-s{padding:12px 20px 5px;color:rgba(255,255,255,.2);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase}
+.nav-i{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,.48);cursor:pointer;border-left:3px solid transparent;transition:all .2s;font-size:13px;font-weight:500;user-select:none}
+.nav-i:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.03)}
+.nav-i.active{color:var(--gold);border-left-color:var(--gold);background:rgba(196,154,74,.07)}
+.nav-i .ic{font-size:16px;width:19px;text-align:center}
+/* TOPBAR */
+.topbar{background:white;border-bottom:1px solid var(--border);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 1px 5px rgba(30,22,16,.05)}
+.topbar h2{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--dark)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--warm);border:1px solid var(--border);border-radius:16px;padding:4px 12px;font-size:11.5px;font-weight:600;color:var(--brown)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;font-size:21px;color:var(--dark)}
+/* PAGES */
+.page{display:none;padding:24px;max-width:1100px}
+.page.active{display:block}
+/* CARDS */
+.card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--dark);margin-bottom:13px;display:flex;align-items:center;gap:7px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+/* MACRO CARDS */
+.mc{background:var(--warm);border:1px solid var(--border);border-radius:var(--rsm);padding:14px;text-align:center}
+.mc .v{font-size:22px;font-weight:700;font-family:'Cormorant Garamond',serif}
+.mc .l{font-size:10.5px;color:var(--muted);margin-top:2px}
+.mc .u{font-size:11.5px;color:var(--muted)}
+.mc.p .v{color:var(--brown)}.mc.c .v{color:var(--green)}.mc.f .v{color:var(--blue)}.mc.k .v{color:var(--red)}
+/* BARS */
+.bar-wrap{margin:6px 0}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.bar{height:8px;border-radius:4px;background:var(--warm);overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .8s ease}
+.fill-p{background:linear-gradient(90deg,#C49A4A,#E5C070)}
+.fill-c{background:linear-gradient(90deg,#3D6B4A,#68A07A)}
+.fill-f{background:linear-gradient(90deg,#3A5F8A,#5A85B8)}
+.fill-k{background:linear-gradient(90deg,#B85540,#D87060)}
+.bar.over .bar-fill{background:linear-gradient(90deg,#B85540,#E07060)!important}
+/* COUNTER - main feature */
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.counter-macro{background:white;border:2px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;position:relative;transition:border-color .3s}
+.counter-macro.ok{border-color:#98C8A0}
+.counter-macro.warn{border-color:#F0D080}
+.counter-macro.over{border-color:var(--red)}
+.counter-macro .cm-val{font-size:28px;font-weight:800;font-family:'Cormorant Garamond',serif;margin-bottom:2px}
+.counter-macro .cm-max{font-size:11px;color:var(--muted)}
+.counter-macro .cm-lbl{font-size:12px;font-weight:600;margin-top:6px}
+.counter-macro .cm-pct{font-size:11px;margin-top:2px}
+.ring-wrap{width:70px;height:70px;margin:0 auto 8px;position:relative}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+/* FOOD LOG */
+.log-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:7px;background:white;transition:box-shadow .2s}
+.log-item:hover{box-shadow:var(--shadow)}
+.log-food{flex:1;font-weight:500;font-size:13.5px}
+.log-qty{color:var(--muted);font-size:12px}
+.log-macros{display:flex;gap:6px}
+.log-del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:2px 6px;border-radius:5px;transition:all .2s}
+.log-del:hover{background:var(--red-light);color:var(--red)}
+.badge{display:inline-block;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:600}
+.bp{background:#FEF3E2;color:var(--brown)}
+.bc{background:var(--green-light);color:var(--green)}
+.bf{background:var(--blue-light);color:var(--blue)}
+.bk{background:var(--red-light);color:var(--red)}
+/* ADD FOOD PANEL */
+.add-panel{background:var(--warm);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.add-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.form-g{flex:1;min-width:160px}
+.form-g.sm{max-width:100px;min-width:80px}
+label{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+input,select{width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13.5px;background:white;color:var(--dark);appearance:none;transition:border-color .2s}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.btn{padding:9px 20px;border-radius:var(--rsm);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;transition:all .2s}
+.btn-p{background:var(--dark);color:var(--gold)}
+.btn-p:hover{background:var(--brown)}
+.btn-g{background:var(--gold);color:var(--dark)}
+.btn-o{background:transparent;border:1.5px solid var(--border);color:var(--text)}
+.btn-o:hover{border-color:var(--gold);color:var(--brown)}
+.btn-r{background:var(--red-light);color:var(--red);border:1px solid #D89080}
+.btn-r:hover{background:var(--red);color:white}
+/* FOOD DB TABLE */
+.search-bar{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap}
+.srch{flex:1;min-width:180px;padding:9px 14px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13.5px;background:white}
+.srch:focus{outline:none;border-color:var(--gold)}
+.ftable{width:100%;border-collapse:collapse}
+.ftable th{padding:8px 12px;background:var(--warm);text-align:left;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-bottom:2px solid var(--border)}
+.ftable td{padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.ftable tr:hover td{background:var(--cream)}
+.src-badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:700;margin:1px}
+.s1{background:#E8F4FD;color:#1A5276}
+.s2{background:#E8F8E8;color:#1A5C1A}
+.s3{background:#FDF5E8;color:#7D4800}
+.cat-tag{display:inline-block;padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:600}
+.tp{background:#FEF3E2;color:var(--brown)}
+.tv{background:var(--green-light);color:var(--green)}
+.tg{background:var(--blue-light);color:var(--blue)}
+.tl{background:var(--red-light);color:var(--red)}
+.tf{background:#FFECF0;color:#B8405A}
+.tc{background:var(--orange-light);color:var(--orange)}
+.td{background:#F5F0FF;color:#6040A0}
+.diff-ok{color:var(--green);font-size:10.5px}
+.diff-warn{color:var(--orange);font-size:10.5px}
+.diff-bad{color:var(--red);font-size:10.5px}
+/* ALERTS */
+.alert{padding:10px 14px;border-radius:var(--rsm);font-size:13px;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px;border:1px solid}
+.aw{background:#FFF8E8;border-color:#F0D080;color:#7A5A10}
+.ao{background:var(--green-light);border-color:#98C8A0;color:#244830}
+.ai{background:var(--blue-light);border-color:#98B8D8;color:#1E3A5A}
+.ae{background:var(--red-light);border-color:#D89080;color:#5A2018}
+/* MEALS */
+.meal-card{border:1px solid var(--border);border-radius:var(--rsm);overflow:hidden;margin-bottom:10px;background:white}
+.meal-h{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:var(--warm);border-bottom:1px solid var(--border)}
+.meal-t{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.meal-k{font-size:12px;color:var(--muted)}
+.meal-b{padding:14px 16px;display:none}
+.meal-b.open{display:block}
+.food-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.food-row:last-child{border-bottom:none}
+/* DAY TABS */
+.day-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.day-tab{padding:6px 14px;border-radius:16px;border:1.5px solid var(--border);background:white;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);transition:all .2s}
+.day-tab:hover{border-color:var(--gold);color:var(--brown)}
+.day-tab.active{background:var(--dark);color:var(--gold);border-color:var(--dark)}
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 120px);max-width:780px}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px 0;display:flex;flex-direction:column;gap:13px}
+.msg{display:flex;gap:10px;max-width:82%}
+.msg.user{flex-direction:row-reverse;align-self:flex-end}
+.msg-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--warm);border:1px solid var(--border)}
+.msg.user .msg-av{background:var(--dark)}
+.msg-b{padding:11px 15px;border-radius:16px;line-height:1.58;font-size:13.5px}
+.msg.coach .msg-b{background:white;border:1px solid var(--border);color:var(--text);border-top-left-radius:4px}
+.msg.user .msg-b{background:var(--dark);color:var(--cream);border-top-right-radius:4px}
+.chat-row{display:flex;gap:8px;padding:13px 0 0;border-top:1px solid var(--border)}
+.chat-in{flex:1;padding:11px 16px;border:1.5px solid var(--border);border-radius:22px;font-family:'DM Sans',sans-serif;font-size:13.5px;background:white;color:var(--dark);resize:none;max-height:100px}
+.chat-in:focus{outline:none;border-color:var(--gold)}
+.send-b{width:42px;height:42px;border-radius:50%;background:var(--dark);color:var(--gold);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.send-b:hover{background:var(--brown)}
+/* FRIDGE */
+.tag-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1.5px solid var(--border);border-radius:var(--rsm);min-height:46px;background:white;margin-bottom:10px;cursor:text}
+.itag{background:var(--dark);color:var(--gold);padding:3px 10px 3px 8px;border-radius:13px;font-size:12.5px;display:flex;align-items:center;gap:5px}
+.itag button{background:none;border:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0;opacity:.7}
+.tag-in{border:none;outline:none;font-size:13.5px;font-family:'DM Sans',sans-serif;background:transparent;min-width:100px;flex:1}
+/* PROGRESS */
+.w-entry{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:6px;background:white;font-size:13.5px}
+/* SPINNER */
+.spinner{display:inline-block;width:17px;height:17px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* TYPING */
+.typing{display:flex;gap:4px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bonce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bonce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+/* WELCOME */
+.banner{background:linear-gradient(135deg,var(--dark) 0%,#3E2810 100%);border-radius:var(--radius);padding:24px 28px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
+.banner::before{content:'🥚';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:68px;opacity:.09}
+.banner h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);margin-bottom:6px}
+.banner p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.65;max-width:540px}
+.phase-b{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700;background:var(--gold);color:var(--dark);margin-bottom:16px}
+/* MOBILE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}.hamburger{display:block}
+  .g2,.g3,.g4,.counter-grid{grid-template-columns:1fr}
+  .page{padding:16px 13px}.topbar{padding:12px 14px}
+  .chat-wrap{height:calc(100vh-110px)}
+  .add-row{flex-direction:column}.form-g.sm{max-width:100%}
+}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99}
+.overlay.show{display:block}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* SAVE INDICATOR */
+.save-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-i{position:relative;margin-bottom:16px}
+.tl-d{position:absolute;left:-22px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid white;box-shadow:0 0 0 2px var(--gold)}
+.tl-t{font-weight:600;font-size:13px}
+.tl-s{font-size:12px;color:var(--muted);margin-top:1px}
+
+.recipe-filter-btn{padding:6px 14px;border-radius:16px;border:1.5px solid var(--border);background:white;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);transition:all .2s}
+.recipe-filter-btn:hover{border-color:var(--gold);color:var(--brown)}
+.recipe-filter-btn.active{background:var(--dark);color:var(--gold);border-color:var(--dark)}
+.recipe-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
+.recipe-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.recipe-header{padding:16px}
+.recipe-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="app">
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="logo">
+    <h1>🥚 NutriCoach Pro</h1>
+    <div class="sub">Base 300+ aliments · CIQUAL/USDA/OMS</div>
+    <div class="profil-chip">
+      <strong>Ton profil</strong><br>
+      Femme · 53 ans · 75 kg · 167 cm<br>
+      🎯 −15 kg · <strong>1 295 kcal/j</strong><br>
+      🥩 <strong>105g prot.</strong> · 🌾 75g gluc. · 🫒 40g lip.
+    </div>
+  </div>
+  <div class="nav-s">Principal</div>
+  <div class="nav-i active" onclick="showPage('dashboard')"><span class="ic">🏠</span> Tableau de bord</div>
+  <div class="nav-i" onclick="showPage('counter')"><span class="ic">⚡</span> Compteur Journalier</div>
+  <div class="nav-i" onclick="showPage('program')"><span class="ic">📋</span> Programme 15 jours</div>
+  <div class="nav-s">Outils</div>
+  <div class="nav-i" onclick="showPage('foods')"><span class="ic">🔬</span> Base 300+ Aliments</div>
+  <div class="nav-i" onclick="showPage('fridge')"><span class="ic">🧊</span> Mode Frigo</div>
+  <div class="nav-i" onclick="showPage('recipes')"><span class="ic">👩‍🍳</span> Recettes Rapides</div>
+  <div class="nav-i" onclick="showPage('tips')"><span class="ic">💡</span> Conseils Pratiques</div>
+  <div class="nav-s">Suivi</div>
+  <div class="nav-i" onclick="showPage('calendar')"><span class="ic">📅</span> Calendrier Repas</div>
+  <div class="nav-i" onclick="showPage('progress')"><span class="ic">📈</span> Ma Progression</div>
+  <div class="nav-i" onclick="showPage('profile')"><span class="ic">🧮</span> Mes Besoins</div>
+  <div style="padding:16px 20px 4px;margin-top:auto">
+    <div style="font-size:11px;color:rgba(255,255,255,.2);display:flex;align-items:center">
+      <span class="save-dot"></span>Sauvegarde auto active
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:13px">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <h2 id="page-title">Tableau de bord</h2>
+  </div>
+  <div class="chips">
+    <div class="chip" id="chip-k">⚡ 1 295 kcal/j</div>
+    <div class="chip" id="chip-today">📅 Aujourd'hui : 0 kcal</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="banner">
+    <h2>NutriCoach Pro — Version complète 💪</h2>
+    <p>Base de données 300+ aliments vérifiée sur 3 sources (CIQUAL 2020, USDA FoodData Central, OMS/FAO). Compteur journalier avec taux max. Sauvegarde automatique permanente.</p>
+  </div>
+  <div class="phase-b">🥚 Phase 1 — Régime aux œufs — 15 jours</div>
+  <div class="g4" style="margin-bottom:20px">
+    <div class="mc k"><div class="v">1 295</div><div class="u">kcal/jour</div><div class="l">Objectif calorique</div></div>
+    <div class="mc p"><div class="v">105 g</div><div class="u">protéines</div><div class="l">65% · max 130g</div></div>
+    <div class="mc c"><div class="v">75 g</div><div class="u">glucides</div><div class="l">20% · max 90g</div></div>
+    <div class="mc f"><div class="v">40 g</div><div class="u">lipides</div><div class="l">15% · max 50g</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">⚠️ Tes priorités absolues</div>
+      <div class="alert ae"><span>💧</span><div><strong>Hydratation critique</strong> — 1,8L minimum/jour. 1 verre avant chaque repas = −22% de faim.</div></div>
+      <div class="alert aw"><span>🌅</span><div><strong>Petit-déjeuner protéiné</strong> — 3 œufs le matin coupe les fringales de 16h à 80%.</div></div>
+      <div class="alert ao"><span>🕓</span><div><strong>Collation 16h prévue</strong> — Fromage blanc + amandes. Prépare la veille.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 Plan 2 phases</div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-d"></div><div class="tl-t">🥚 Phase 1 — Jours 1–15</div><div class="tl-s">Régime œufs. 1 295 kcal. Perte estimée 2–3 kg.</div></div>
+        <div class="tl-i"><div class="tl-d"></div><div class="tl-t">⚖️ Phase 2 — Semaines 3+</div><div class="tl-s">Rééquilibrage. +200 kcal/semaine. Diversification.</div></div>
+        <div class="tl-i"><div class="tl-d"></div><div class="tl-t">🎯 −15 kg</div><div class="tl-s">Durée réaliste : 5–7 mois à 53 ans.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚡ Accès rapide</div>
+    <div class="g4">
+      <button class="btn btn-p" onclick="showPage('counter')" style="width:100%">⚡ Compteur jour</button>
+      <button class="btn btn-g" onclick="showPage('foods')" style="width:100%">🔬 Base aliments</button>
+      <button class="btn btn-o" onclick="showPage('fridge')" style="width:100%">🧊 Mode Frigo</button>
+      <button class="btn btn-o" onclick="showPage('tips')" style="width:100%">💡 Conseils</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMPTEUR JOURNALIER -->
+<div class="page" id="page-counter">
+  <div class="alert ai" style="margin-bottom:18px">
+    <span>💾</span><span>Toutes tes entrées sont <strong>sauvegardées automatiquement</strong>. Elles seront là à ta prochaine ouverture.</span>
+  </div>
+
+  <!-- RINGS / TOTAUX -->
+  <div class="counter-grid" id="counter-rings">
+    <div class="counter-macro" id="cm-k">
+      <div class="ring-wrap"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#F3EEE5" stroke-width="8"/><circle id="ring-k" cx="35" cy="35" r="28" fill="none" stroke="#B85540" stroke-width="8" stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round"/></svg><div class="ring-center" id="rc-k">0%</div></div>
+      <div class="cm-val" id="cv-k" style="color:var(--red)">0</div>
+      <div class="cm-max">/ 1 295 kcal</div>
+      <div class="cm-lbl">⚡ Calories</div>
+      <div class="cm-pct" id="cp-k">0 kcal restantes</div>
+    </div>
+    <div class="counter-macro" id="cm-p">
+      <div class="ring-wrap"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#F3EEE5" stroke-width="8"/><circle id="ring-p" cx="35" cy="35" r="28" fill="none" stroke="#C49A4A" stroke-width="8" stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round"/></svg><div class="ring-center" id="rc-p">0%</div></div>
+      <div class="cm-val" id="cv-p" style="color:var(--brown)">0g</div>
+      <div class="cm-max">objectif 105g · max 130g</div>
+      <div class="cm-lbl">🥩 Protéines</div>
+      <div class="cm-pct" id="cp-p" style="color:var(--green)">105g à atteindre</div>
+    </div>
+    <div class="counter-macro" id="cm-c">
+      <div class="ring-wrap"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#F3EEE5" stroke-width="8"/><circle id="ring-c" cx="35" cy="35" r="28" fill="none" stroke="#3D6B4A" stroke-width="8" stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round"/></svg><div class="ring-center" id="rc-c">0%</div></div>
+      <div class="cm-val" id="cv-c" style="color:var(--green)">0g</div>
+      <div class="cm-max">objectif 75g · max 90g</div>
+      <div class="cm-lbl">🌾 Glucides</div>
+      <div class="cm-pct" id="cp-c" style="color:var(--green)">75g à atteindre</div>
+    </div>
+    <div class="counter-macro" id="cm-f">
+      <div class="ring-wrap"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#F3EEE5" stroke-width="8"/><circle id="ring-f" cx="35" cy="35" r="28" fill="none" stroke="#3A5F8A" stroke-width="8" stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round"/></svg><div class="ring-center" id="rc-f">0%</div></div>
+      <div class="cm-val" id="cv-f" style="color:var(--blue)">0g</div>
+      <div class="cm-max">objectif 40g · max 50g</div>
+      <div class="cm-lbl">🫒 Lipides</div>
+      <div class="cm-pct" id="cp-f" style="color:var(--green)">40g à atteindre</div>
+    </div>
+  </div>
+
+  <!-- ADD FOOD -->
+  <div class="add-panel">
+    <div style="font-weight:600;font-size:14px;margin-bottom:12px;color:var(--dark)">➕ Ajouter un aliment consommé</div>
+    <div class="add-row">
+      <div class="form-g" style="flex:2;position:relative">
+        <label>Rechercher un aliment (tape quelques lettres)</label>
+        <input type="text" id="food-search-input" placeholder="ex: poulet, thon, œuf, yaourt..." autocomplete="off"
+          oninput="searchFoodLive(this.value)" onkeydown="handleFoodSearchKey(event)"
+          style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13.5px;background:white">
+        <div id="food-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;background:white;border:1.5px solid var(--gold);border-radius:var(--rsm);max-height:220px;overflow-y:auto;z-index:200;box-shadow:0 4px 16px rgba(30,22,16,.15)"></div>
+      </div>
+      <div class="form-g sm">
+        <label>Quantité (g)</label>
+        <input type="number" id="add-qty" value="100" min="1" max="2000" oninput="updateAddPreview()">
+      </div>
+      <div class="form-g sm">
+        <label>Repas</label>
+        <select id="add-meal-type">
+          <option value="Petit-déjeuner">🌅 P-déj</option>
+          <option value="Déjeuner">☀️ Déjeuner</option>
+          <option value="Collation">🕓 Collation</option>
+          <option value="Dîner">🌙 Dîner</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="btn btn-p" onclick="addFoodToLog()">Ajouter</button>
+      </div>
+    </div>
+    <div id="add-preview" style="margin-top:10px;font-size:12.5px;color:var(--muted)">← Tape le nom d'un aliment pour voir ses macros</div>
+  </div>
+
+  <!-- LOG PAR REPAS -->
+  <div id="log-container"></div>
+
+  <div style="display:flex;gap:10px;margin-top:8px">
+    <button class="btn btn-r" onclick="clearDay()">🗑 Effacer la journée</button>
+    <button class="btn btn-o" onclick="exportDay()">📤 Copier le bilan</button>
+  </div>
+</div>
+
+<!-- PROGRAMME -->
+<div class="page" id="page-program">
+  <div class="alert ai" style="margin-bottom:16px"><span>ℹ️</span><span>Menus sans brocoli, chou, banane. ≥65% protéines. Collation 16h incluse chaque jour.</span></div>
+  <div class="day-tabs" id="day-tabs"></div>
+  <div id="day-content"></div>
+</div>
+
+<!-- BASE ALIMENTS -->
+<div class="page" id="page-foods">
+  <div class="card">
+    <div class="card-title">🔬 Base de données — 300+ aliments · 3 sources croisées</div>
+    <div class="alert ao" style="margin-bottom:14px">
+      <span>✅</span>
+      <div><strong>3 sources vérifiées :</strong> <span class="src-badge s1">CIQUAL 2020</span> = référence française officielle (ANSES) · <span class="src-badge s2">USDA FDC</span> = référence américaine officielle · <span class="src-badge s3">OMS/FAO</span> = standards internationaux. Quand les sources divergent de &gt;5%, les 3 valeurs sont affichées.</div>
+    </div>
+    <div class="search-bar">
+      <input class="srch" id="food-search" placeholder="🔍 Rechercher (ex: poulet, steak, épinards...)" oninput="filterFoods()">
+      <select id="cat-filter" onchange="filterFoods()" style="max-width:160px;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13px;background:white;appearance:none">
+        <option value="">Toutes catégories</option>
+        <option value="Viandes">🥩 Viandes</option>
+        <option value="Volailles">🍗 Volailles</option>
+        <option value="Œufs">🥚 Œufs</option>
+        <option value="Poissons">🐟 Poissons</option>
+        <option value="Fruits de mer">🦐 Fruits de mer</option>
+        <option value="Charcuterie">🥓 Charcuterie</option>
+        <option value="Laitages">🧀 Laitages</option>
+        <option value="Légumes">🥦 Légumes</option>
+        <option value="Légumineuses">🫘 Légumineuses</option>
+        <option value="Féculents">🍚 Féculents</option>
+        <option value="Lipides">🥑 Lipides</option>
+        <option value="Fruits">🍎 Fruits</option>
+        <option value="Condiments">🧂 Condiments</option>
+        <option value="Boissons">🥤 Boissons</option>
+      </select>
+    </div>
+    <div id="food-count" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+    <div style="overflow-x:auto">
+      <table class="ftable">
+        <thead><tr>
+          <th>Aliment</th><th>Catégorie</th>
+          <th>Kcal</th><th>Protéines</th><th>Glucides</th><th>Lipides</th>
+          <th>Sources</th><th>Fiabilité</th>
+        </tr></thead>
+        <tbody id="food-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONSEILS PRATIQUES -->
+<div class="page" id="page-tips">
+  <div class="alert ai" style="margin-bottom:18px">
+    <span>💡</span>
+    <div><strong>Situations du quotidien</strong> — Que faire quand le programme ne se passe pas comme prévu ? Chaque situation a une solution simple et adaptée.</div>
+  </div>
+  <div id="tips-container"></div>
+</div>
+
+
+<!-- CALENDRIER REPAS -->
+<div class="page" id="page-calendar">
+  <div class="alert ai" style="margin-bottom:18px">
+    <span>📅</span>
+    <div><strong>Calendrier nutritionnel</strong> — Visualise tous tes repas enregistrés jour par jour avec les totaux de macros. Les données viennent de ton compteur journalier.</div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-o" onclick="calendarPrevMonth()" style="padding:8px 14px">◀</button>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--dark);min-width:180px;text-align:center" id="cal-month-label"></div>
+      <button class="btn btn-o" onclick="calendarNextMonth()" style="padding:8px 14px">▶</button>
+    </div>
+    <button class="btn btn-p" onclick="calendarGoToday()" style="font-size:12px">Aujourd'hui</button>
+  </div>
+  <!-- Légende -->
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:12px">
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--green)"></div> Objectif atteint (≥60% prot.)</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--gold)"></div> Partiel</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--red-soft)"></div> Insuffisant</div>
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:12px;height:12px;border-radius:3px;background:var(--border)"></div> Aucune donnée</div>
+  </div>
+  <div id="cal-grid" style="margin-bottom:24px"></div>
+  <div id="cal-day-detail"></div>
+</div>
+
+<!-- RECETTES RAPIDES -->
+<div class="page" id="page-recipes">
+  <div class="alert ai" style="margin-bottom:18px">
+    <span>&#128105;&#8205;&#127859;</span>
+    <div><strong>55 recettes &eacute;quilibr&eacute;es</strong> &mdash; adapt&eacute;es &agrave; ton profil et &agrave; toute la famille. Sans brocoli, chou ni banane. Clique sur une recette pour voir le d&eacute;tail.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="recipe-filters">
+    <button class="recipe-filter-btn active" onclick="filterRecipes('all')">Toutes (55)</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('petitdej')">&#127749; Petits-d&eacute;jeuners</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('dejeuner')">&#9728;&#65039; D&eacute;jeuners</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('diner')">&#127769; D&icirc;ners l&eacute;gers</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('collation')">&#128339; Collations</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('batch')">&#128230; Batch cooking</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('sport')">&#128170; Post-sport</button>
+    <button class="recipe-filter-btn" onclick="filterRecipes('famille')">&#128106; En famille</button>
+  </div>
+  <div id="recipes-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"></div>
+</div>
+
+<!-- MODE FRIGO -->
+<div class="page" id="page-fridge">
+  <div class="card">
+    <div class="card-title">🧊 Mode Frigo — Recettes à la demande</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Tape tes ingrédients disponibles. Je génère des repas sur mesure — sans brocoli, chou, banane.</p>
+    <div class="tag-wrap" id="tag-wrap" onclick="document.getElementById('tag-input').focus()">
+      <input id="tag-input" class="tag-in" placeholder="Tape un ingrédient + Entrée..." onkeydown="handleTagInput(event)">
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-p" onclick="generateFridgeMeals()">🍳 Générer mes repas</button>
+      <button class="btn btn-o" onclick="clearTags()">Effacer</button>
+    </div>
+    <div style="font-size:11.5px;color:var(--muted)">
+      Rapide :
+      <span onclick="addTag('Œufs')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Œufs</span>
+      <span onclick="addTag('Poulet')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Poulet</span>
+      <span onclick="addTag('Épinards')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Épinards</span>
+      <span onclick="addTag('Tomates')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Tomates</span>
+      <span onclick="addTag('Saumon')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Saumon</span>
+      <span onclick="addTag('Thon')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Thon</span>
+      <span onclick="addTag('Fromage blanc')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Fromage blanc</span>
+      <span onclick="addTag('Courgette')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Courgette</span>
+      <span onclick="addTag('Steak haché')" style="cursor:pointer;text-decoration:underline;margin:0 4px;color:var(--brown)">Steak haché</span>
+    </div>
+  </div>
+  <div id="fridge-results"></div>
+</div>
+
+<!-- COACH (supprimé) -->
+<div class="page" id="page-coach">
+  <div class="card" style="text-align:center;padding:40px 20px">
+    <div style="font-size:48px;margin-bottom:16px">💬</div>
+    <div class="card-title" style="justify-content:center">Coach IA désactivé</div>
+    <p style="color:var(--muted);font-size:13.5px">Le chat IA nécessite une connexion internet.<br>Utilise l'onglet <strong>💡 Conseils Pratiques</strong> — il contient toutes les réponses aux situations courantes.</p>
+    <button class="btn btn-p" style="margin-top:18px" onclick="showPage('tips')">💡 Voir les conseils</button>
+  </div>
+</div>
+
+<!-- PROGRESSION -->
+<div class="page" id="page-progress">
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title">⚖️ Suivi du poids</div>
+      <div style="text-align:center;padding:14px 0">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Poids actuel</div>
+        <div style="font-size:44px;font-weight:800;font-family:'Cormorant Garamond',serif;color:var(--dark)" id="prog-weight">75 kg</div>
+        <div style="font-size:12.5px;color:var(--green);margin-top:6px" id="prog-diff">Départ enregistré</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input type="number" id="new-weight" placeholder="Nouveau poids (ex: 74.2)" step="0.1" style="flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rsm);font-family:'DM Sans',sans-serif;font-size:13.5px">
+        <button class="btn btn-p" onclick="logWeight()">Enregistrer</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎯 Objectif − 15 kg</div>
+      <div style="padding:6px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13.5px"><span>Départ</span><span style="font-weight:700">75 kg</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:13.5px"><span>Objectif</span><span style="font-weight:700;color:var(--green)">60 kg</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:13px;font-size:13.5px"><span>Perte visée</span><span style="font-weight:700;color:var(--red)">−15 kg</span></div>
+        <div class="bar-wrap"><div class="bar-lbl"><span>Progression</span><span id="prog-pct">0%</span></div><div class="bar"><div class="bar-fill fill-p" id="prog-bar" style="width:0%"></div></div></div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:9px">⏱ Rythme adapté à 53 ans : 0,5–0,8 kg/sem.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📊 Historique</div>
+    <div id="weight-history" style="font-size:13px;color:var(--muted)">Aucune donnée. Commence à peser !</div>
+  </div>
+</div>
+
+<!-- PROFIL -->
+<div class="page" id="page-profile">
+  <div style="max-width:600px">
+    <div class="card">
+      <div class="card-title">👤 Mon Profil — Modifier mes informations</div>
+      <div class="alert ai" style="margin-bottom:18px">
+        <span>ℹ️</span>
+        <span>Modifie tes données et clique sur <strong>Recalculer</strong> — toutes les cibles s'ajustent automatiquement.</span>
+      </div>
+      <div class="g2">
+        <div class="form-g">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-input" id="p-name" placeholder="ex: Sophie">
+        </div>
+        <div class="form-g">
+          <label class="form-label">Sexe</label>
+          <select class="form-select" id="p-sex">
+            <option value="f">Femme</option>
+            <option value="m">Homme</option>
+          </select>
+        </div>
+        <div class="form-g">
+          <label class="form-label">Âge (ans)</label>
+          <input type="number" class="form-input" id="p-age" placeholder="ex: 53" min="18" max="100">
+        </div>
+        <div class="form-g">
+          <label class="form-label">Taille (cm)</label>
+          <input type="number" class="form-input" id="p-height" placeholder="ex: 167" min="140" max="220">
+        </div>
+        <div class="form-g">
+          <label class="form-label">Poids actuel (kg)</label>
+          <input type="number" class="form-input" id="p-weight" placeholder="ex: 75" min="40" max="250" step="0.1">
+        </div>
+        <div class="form-g">
+          <label class="form-label">Poids objectif (kg)</label>
+          <input type="number" class="form-input" id="p-goal" placeholder="ex: 60" min="40" max="200" step="0.1">
+        </div>
+      </div>
+      <div class="form-g" style="margin-top:4px">
+        <label class="form-label">Niveau d'activité physique</label>
+        <select class="form-select" id="p-activity">
+          <option value="1.2">Sédentaire (bureau, peu de marche)</option>
+          <option value="1.375">Légèrement actif (marche, sport 1-2x/sem)</option>
+          <option value="1.55" selected>Modérément actif (sport 3-5x/sem + vélo) ← recommandé</option>
+          <option value="1.725">Très actif (sport intense 6-7x/sem)</option>
+          <option value="1.9">Extrêmement actif (travail physique + sport quotidien)</option>
+        </select>
+      </div>
+      <div class="form-g">
+        <label class="form-label">Déficit calorique</label>
+        <select class="form-select" id="p-deficit">
+          <option value="0.80">Doux −20% (perte lente, plus facile à tenir)</option>
+          <option value="0.70" selected>Modéré −30% (recommandé) ← programme actuel</option>
+          <option value="0.60">Intensif −40% (perte rapide, plus contraignant)</option>
+        </select>
+      </div>
+      <div class="form-g">
+        <label class="form-label">Priorité protéines</label>
+        <select class="form-select" id="p-prot-ratio">
+          <option value="0.60">Standard 60% (confort quotidien)</option>
+          <option value="0.65" selected>Élevée 65% (recommandé perte de poids) ← actuel</option>
+          <option value="0.70">Très élevée 70% (masse musculaire prioritaire)</option>
+        </select>
+      </div>
+      <button class="btn btn-p" onclick="recalcProfile()" style="width:100%;margin-top:8px;padding:13px">
+        ⚡ Recalculer tous mes objectifs
+      </button>
+    </div>
+
+    <!-- RÉSULTATS -->
+    <div class="card" id="profile-results" style="display:none">
+      <div class="card-title">📊 Tes nouveaux objectifs calculés</div>
+      <div class="alert ao" style="margin-bottom:14px">
+        <span>✅</span>
+        <span id="profile-formula-label">Formule Mifflin-St Jeor — la plus précise pour les femmes de 50+ ans</span>
+      </div>
+      <div class="g2" style="margin-bottom:16px" id="profile-results-grid"></div>
+      <div id="profile-bars"></div>
+      <div id="profile-warning" style="margin-top:12px"></div>
+      <button class="btn btn-gold" onclick="applyProfile()" style="width:100%;margin-top:14px;padding:12px">
+        ✅ Appliquer ces objectifs à toute l'application
+      </button>
+    </div>
+
+    <!-- PROFIL ACTUEL -->
+    <div class="card" id="profile-current">
+      <div class="card-title">📋 Profil actuellement utilisé</div>
+      <div id="profile-current-content"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// BASE DE DONNÉES 300+ ALIMENTS — CIQUAL 2020 / USDA FDC / OMS
+// Format: {name, cat, kcal, prot, carb, fat, src, note}
+// src: C=CIQUAL, U=USDA, O=OMS — diff = écart % entre sources si >5%
+// ═══════════════════════════════════════════════════════════════
+const FOODS = [
+// ═══ ŒUFS (8 entrées) ═══
+{name:"Œuf entier cru (moyen 60g)",cat:"Œufs",kcal:143,prot:12.6,carb:0.7,fat:9.9,src:"C+U",note:"CIQUAL:143 USDA:143 — zinc,B12,choline,vit.D"},
+{name:"Blanc d'œuf cru",cat:"Œufs",kcal:52,prot:10.9,carb:0.7,fat:0.2,src:"C+U",note:"CIQUAL:52 USDA:52 — quasi 0 lipides"},
+{name:"Jaune d'œuf cru",cat:"Œufs",kcal:322,prot:15.9,carb:3.6,fat:26.5,src:"C+U",note:"CIQUAL:322 USDA:317 — lécithine,vit.D"},
+{name:"Œuf dur",cat:"Œufs",kcal:155,prot:12.4,carb:1.1,fat:10.6,src:"C+U",note:"CIQUAL:155 USDA:155"},
+{name:"Œuf poché",cat:"Œufs",kcal:143,prot:12.5,carb:0.7,fat:9.8,src:"C",note:"CIQUAL:143 — digestibilité optimale"},
+{name:"Œuf au plat (sans matière grasse)",cat:"Œufs",kcal:148,prot:12.1,carb:0.6,fat:10.4,src:"C",note:"CIQUAL:148"},
+{name:"Œufs brouillés (sans beurre)",cat:"Œufs",kcal:148,prot:12.6,carb:1.0,fat:10.2,src:"C+U",note:"CIQUAL:148 USDA:149"},
+{name:"Omelette nature (sans matière grasse)",cat:"Œufs",kcal:154,prot:11.6,carb:0.8,fat:11.8,src:"C",note:"CIQUAL:154"},
+
+// ═══ VIANDES BŒUF (12) ═══
+{name:"Bœuf — steak haché 5% MG cuit",cat:"Viandes",kcal:152,prot:26.0,carb:0.0,fat:5.5,src:"C+U",note:"CIQUAL:152 USDA:155 — fer héminique,B12"},
+{name:"Bœuf — steak haché 10% MG cuit",cat:"Viandes",kcal:175,prot:23.8,carb:0.0,fat:8.8,src:"C",note:"CIQUAL:175"},
+{name:"Bœuf — steak haché 15% MG cuit",cat:"Viandes",kcal:218,prot:22.0,carb:0.0,fat:14.2,src:"C",note:"CIQUAL:218"},
+{name:"Bœuf — steak haché 20% MG cuit",cat:"Viandes",kcal:263,prot:20.5,carb:0.0,fat:20.0,src:"C",note:"CIQUAL:263 — à limiter"},
+{name:"Bœuf — bavette grillée",cat:"Viandes",kcal:191,prot:27.4,carb:0.0,fat:8.9,src:"C+U",note:"CIQUAL:191 USDA:195"},
+{name:"Bœuf — rumsteak grillé",cat:"Viandes",kcal:168,prot:27.0,carb:0.0,fat:6.5,src:"C",note:"CIQUAL:168 — maigre"},
+{name:"Bœuf — faux-filet grillé",cat:"Viandes",kcal:207,prot:24.5,carb:0.0,fat:11.8,src:"C",note:"CIQUAL:207"},
+{name:"Bœuf — entrecôte grillée",cat:"Viandes",kcal:248,prot:22.0,carb:0.0,fat:17.2,src:"C",note:"CIQUAL:248"},
+{name:"Bœuf — côte de bœuf grillée",cat:"Viandes",kcal:271,prot:21.0,carb:0.0,fat:20.5,src:"C",note:"CIQUAL:271"},
+{name:"Bœuf — bourguignon (mijotage)",cat:"Viandes",kcal:185,prot:22.0,carb:3.5,fat:9.0,src:"C",note:"CIQUAL:185 — avec légumes"},
+{name:"Bœuf — rôti de bœuf cuit",cat:"Viandes",kcal:176,prot:27.8,carb:0.0,fat:7.2,src:"C",note:"CIQUAL:176"},
+{name:"Bœuf — filet cuit",cat:"Viandes",kcal:163,prot:28.5,carb:0.0,fat:5.4,src:"C+U",note:"CIQUAL:163 USDA:165 — le plus maigre"},
+
+// ═══ VEAU (6) ═══
+{name:"Veau — escalope grillée",cat:"Viandes",kcal:148,prot:28.0,carb:0.0,fat:3.7,src:"C+U",note:"CIQUAL:148 USDA:150 — très maigre"},
+{name:"Veau — côtelette grillée",cat:"Viandes",kcal:179,prot:22.0,carb:0.0,fat:9.8,src:"C",note:"CIQUAL:179"},
+{name:"Veau — rôti cuit",cat:"Viandes",kcal:166,prot:26.0,carb:0.0,fat:6.8,src:"C",note:"CIQUAL:166"},
+{name:"Veau — blanquette (sauce)",cat:"Viandes",kcal:158,prot:18.0,carb:4.2,fat:7.5,src:"C",note:"CIQUAL:158 — avec sauce"},
+{name:"Veau — foie sauté",cat:"Viandes",kcal:160,prot:23.0,carb:3.5,fat:5.8,src:"C",note:"CIQUAL:160 — fer exceptionnellement élevé"},
+{name:"Veau — rognons cuits",cat:"Viandes",kcal:145,prot:22.0,carb:1.0,fat:5.5,src:"C",note:"CIQUAL:145 — fer,zinc"},
+
+// ═══ PORC (8) ═══
+{name:"Porc — filet grillé",cat:"Viandes",kcal:166,prot:28.0,carb:0.0,fat:5.5,src:"C+U",note:"CIQUAL:166 USDA:168 — maigre"},
+{name:"Porc — côte grillée",cat:"Viandes",kcal:218,prot:22.5,carb:0.0,fat:14.0,src:"C",note:"CIQUAL:218"},
+{name:"Porc — rôti cuit",cat:"Viandes",kcal:185,prot:25.5,carb:0.0,fat:9.2,src:"C",note:"CIQUAL:185"},
+{name:"Porc — travers (ribs) grillé",cat:"Viandes",kcal:297,prot:19.5,carb:0.0,fat:24.5,src:"U",note:"USDA:297 — riche en graisses"},
+{name:"Porc — longe grillée",cat:"Viandes",kcal:172,prot:27.0,carb:0.0,fat:6.5,src:"C",note:"CIQUAL:172"},
+{name:"Porc — épaule cuite",cat:"Viandes",kcal:195,prot:24.0,carb:0.0,fat:11.0,src:"C",note:"CIQUAL:195"},
+{name:"Porc — foie sauté",cat:"Viandes",kcal:155,prot:26.0,carb:2.5,fat:4.0,src:"C",note:"CIQUAL:155 — fer,B12"},
+{name:"Porc — filet mignon grillé",cat:"Viandes",kcal:143,prot:28.5,carb:0.0,fat:3.0,src:"C+U",note:"CIQUAL:143 USDA:143 — le plus maigre du porc"},
+
+// ═══ AGNEAU (4) ═══
+{name:"Agneau — gigot rôti",cat:"Viandes",kcal:206,prot:26.0,carb:0.0,fat:11.2,src:"C+U",note:"CIQUAL:206 USDA:210"},
+{name:"Agneau — côtelette grillée",cat:"Viandes",kcal:254,prot:22.5,carb:0.0,fat:18.0,src:"C",note:"CIQUAL:254"},
+{name:"Agneau — épaule rôtie",cat:"Viandes",kcal:231,prot:22.0,carb:0.0,fat:15.8,src:"C",note:"CIQUAL:231"},
+{name:"Agneau — filet grillé",cat:"Viandes",kcal:178,prot:25.5,carb:0.0,fat:8.5,src:"C",note:"CIQUAL:178 — plus maigre"},
+
+// ═══ ABATS (5) ═══
+{name:"Foie de bœuf sauté",cat:"Viandes",kcal:175,prot:26.5,carb:4.0,fat:5.5,src:"C+U",note:"CIQUAL:175 USDA:175 — fer record, vit.A,B12"},
+{name:"Foie de veau sauté",cat:"Viandes",kcal:160,prot:23.0,carb:3.5,fat:5.8,src:"C",note:"CIQUAL:160"},
+{name:"Foie de poulet sauté",cat:"Viandes",kcal:165,prot:24.0,carb:1.0,fat:7.0,src:"C+U",note:"CIQUAL:165 USDA:167 — fer,folates"},
+{name:"Rognons de bœuf cuits",cat:"Viandes",kcal:130,prot:22.0,carb:0.5,fat:4.2,src:"C",note:"CIQUAL:130 — fer,B12,sélénium"},
+{name:"Boudin noir cuit",cat:"Viandes",kcal:302,prot:14.0,carb:9.5,fat:23.5,src:"C",note:"CIQUAL:302 — fer très élevé, riche en graisses"},
+
+// ═══ VOLAILLES (14) ═══
+{name:"Poulet — blanc grillé sans peau",cat:"Volailles",kcal:165,prot:31.0,carb:0.0,fat:3.6,src:"C+U+O",note:"CIQUAL:165 USDA:165 OMS:163 — ★★★"},
+{name:"Poulet — cuisse sans peau cuite",cat:"Volailles",kcal:184,prot:26.0,carb:0.0,fat:8.9,src:"C+U",note:"CIQUAL:184 USDA:187"},
+{name:"Poulet — aile cuite sans peau",cat:"Volailles",kcal:203,prot:24.5,carb:0.0,fat:11.5,src:"C",note:"CIQUAL:203"},
+{name:"Poulet rôti sans peau",cat:"Volailles",kcal:175,prot:30.0,carb:0.0,fat:5.6,src:"C+U",note:"CIQUAL:175 USDA:177"},
+{name:"Poulet — escalope panée au four",cat:"Volailles",kcal:218,prot:24.0,carb:12.0,fat:8.5,src:"C",note:"CIQUAL:218"},
+{name:"Dinde — filet grillé",cat:"Volailles",kcal:135,prot:29.0,carb:0.0,fat:1.7,src:"C+U",note:"CIQUAL:135 USDA:135 — ★★★ ultra-maigre"},
+{name:"Dinde — cuisse rôtie sans peau",cat:"Volailles",kcal:163,prot:25.5,carb:0.0,fat:6.5,src:"C",note:"CIQUAL:163"},
+{name:"Dinde — escalope sautée",cat:"Volailles",kcal:148,prot:27.0,carb:0.5,fat:3.9,src:"C",note:"CIQUAL:148"},
+{name:"Canard — magret sans peau grillé",cat:"Volailles",kcal:132,prot:24.8,carb:0.0,fat:3.4,src:"C",note:"CIQUAL:132 — maigre sans la peau"},
+{name:"Canard — magret avec peau rôti",cat:"Volailles",kcal:337,prot:18.5,carb:0.0,fat:29.5,src:"C",note:"CIQUAL:337 — riche en graisses"},
+{name:"Pintade rôtie sans peau",cat:"Volailles",kcal:155,prot:27.0,carb:0.0,fat:4.8,src:"C",note:"CIQUAL:155"},
+{name:"Lapin — sauté",cat:"Volailles",kcal:162,prot:24.5,carb:0.0,fat:7.0,src:"C",note:"CIQUAL:162 — maigre, riche en B12"},
+{name:"Caille rôtie",cat:"Volailles",kcal:192,prot:25.0,carb:0.0,fat:10.5,src:"C",note:"CIQUAL:192"},
+{name:"Dinde — blanc haché cuit",cat:"Volailles",kcal:118,prot:27.0,carb:0.0,fat:1.0,src:"C",note:"CIQUAL:118 — ultra-maigre"},
+
+// ═══ POISSONS (25) ═══
+{name:"Saumon frais au four",cat:"Poissons",kcal:208,prot:20.4,carb:0.0,fat:13.4,src:"C+U",note:"CIQUAL:208 USDA:206 — oméga-3 EPA/DHA"},
+{name:"Saumon fumé",cat:"Poissons",kcal:172,prot:18.3,carb:0.0,fat:10.6,src:"C",note:"CIQUAL:172 — riche en sodium"},
+{name:"Saumon en conserve naturel",cat:"Poissons",kcal:136,prot:21.5,carb:0.0,fat:5.5,src:"U",note:"USDA:136"},
+{name:"Thon rouge frais grillé",cat:"Poissons",kcal:184,prot:29.9,carb:0.0,fat:6.3,src:"C+U",note:"CIQUAL:184 USDA:180"},
+{name:"Thon en boîte naturel égoutté",cat:"Poissons",kcal:116,prot:25.5,carb:0.0,fat:1.0,src:"C+U",note:"CIQUAL:116 USDA:116 — ★★★"},
+{name:"Thon en boîte à l'huile égoutté",cat:"Poissons",kcal:198,prot:24.0,carb:0.0,fat:11.2,src:"C",note:"CIQUAL:198"},
+{name:"Cabillaud vapeur",cat:"Poissons",kcal:90,prot:19.5,carb:0.0,fat:0.9,src:"C+U",note:"CIQUAL:90 USDA:89 — très maigre"},
+{name:"Cabillaud en papillote",cat:"Poissons",kcal:95,prot:20.0,carb:0.0,fat:1.0,src:"C",note:"CIQUAL:95"},
+{name:"Sole poêlée",cat:"Poissons",kcal:109,prot:20.0,carb:0.0,fat:2.6,src:"C",note:"CIQUAL:109 — très maigre"},
+{name:"Daurade au four",cat:"Poissons",kcal:128,prot:23.0,carb:0.0,fat:3.8,src:"C",note:"CIQUAL:128"},
+{name:"Sardines en boîte à l'huile égouttées",cat:"Poissons",kcal:208,prot:24.6,carb:0.0,fat:12.0,src:"C+U",note:"CIQUAL:208 USDA:210 — calcium,oméga-3"},
+{name:"Sardines fraîches grillées",cat:"Poissons",kcal:185,prot:20.5,carb:0.0,fat:11.5,src:"C",note:"CIQUAL:185"},
+{name:"Maquereau au four",cat:"Poissons",kcal:239,prot:19.0,carb:0.0,fat:17.8,src:"C+U",note:"CIQUAL:239 USDA:232 — oméga-3"},
+{name:"Maquereau fumé",cat:"Poissons",kcal:305,prot:18.5,carb:0.0,fat:25.5,src:"C",note:"CIQUAL:305 — riche en oméga-3"},
+{name:"Truite au four",cat:"Poissons",kcal:173,prot:22.5,carb:0.0,fat:9.0,src:"C",note:"CIQUAL:173"},
+{name:"Lieu noir vapeur",cat:"Poissons",kcal:91,prot:19.2,carb:0.0,fat:1.1,src:"C",note:"CIQUAL:91 — économique et maigre"},
+{name:"Merlu vapeur",cat:"Poissons",kcal:91,prot:18.5,carb:0.0,fat:1.4,src:"C",note:"CIQUAL:91"},
+{name:"Colin d'Alaska vapeur",cat:"Poissons",kcal:92,prot:18.5,carb:0.0,fat:1.6,src:"C",note:"CIQUAL:92"},
+{name:"Dorade royale au four",cat:"Poissons",kcal:131,prot:22.0,carb:0.0,fat:4.5,src:"C",note:"CIQUAL:131"},
+{name:"Bar (loup) au four",cat:"Poissons",kcal:124,prot:21.5,carb:0.0,fat:4.0,src:"C",note:"CIQUAL:124"},
+{name:"Hareng fumé",cat:"Poissons",kcal:217,prot:21.0,carb:0.0,fat:14.5,src:"C",note:"CIQUAL:217 — oméga-3,D"},
+{name:"Anchois en conserve (huile)",cat:"Poissons",kcal:210,prot:29.0,carb:0.0,fat:10.5,src:"C+U",note:"CIQUAL:210 USDA:210 — sodium élevé"},
+{name:"Turbot au four",cat:"Poissons",kcal:122,prot:21.5,carb:0.0,fat:3.8,src:"C",note:"CIQUAL:122"},
+{name:"Saint-Pierre au four",cat:"Poissons",kcal:105,prot:18.5,carb:0.0,fat:3.2,src:"C",note:"CIQUAL:105"},
+{name:"Raie (aile) poêlée",cat:"Poissons",kcal:95,prot:20.0,carb:0.0,fat:1.5,src:"C",note:"CIQUAL:95 — très maigre"},
+
+// ═══ FRUITS DE MER (10) ═══
+{name:"Crevettes roses cuites",cat:"Fruits de mer",kcal:99,prot:20.1,carb:0.9,fat:1.1,src:"C+U",note:"CIQUAL:99 USDA:99 — ★★★ ultra-maigre"},
+{name:"Crevettes grises",cat:"Fruits de mer",kcal:77,prot:16.5,carb:0.0,fat:0.9,src:"C",note:"CIQUAL:77"},
+{name:"Moules cuites",cat:"Fruits de mer",kcal:86,prot:11.9,carb:3.7,fat:2.2,src:"C",note:"CIQUAL:86 — fer,zinc,B12"},
+{name:"Coquilles Saint-Jacques poêlées",cat:"Fruits de mer",kcal:88,prot:17.0,carb:3.0,fat:0.8,src:"C",note:"CIQUAL:88 — faible en graisses"},
+{name:"Calamars/Seiches cuits",cat:"Fruits de mer",kcal:92,prot:15.6,carb:3.1,fat:1.4,src:"C+U",note:"CIQUAL:92 USDA:92"},
+{name:"Huîtres crues",cat:"Fruits de mer",kcal:69,prot:9.0,carb:3.9,fat:1.7,src:"C",note:"CIQUAL:69 — zinc record"},
+{name:"Langoustines cuites",cat:"Fruits de mer",kcal:87,prot:17.5,carb:1.0,fat:1.2,src:"C",note:"CIQUAL:87"},
+{name:"Homard cuit",cat:"Fruits de mer",kcal:98,prot:20.5,carb:0.5,fat:1.5,src:"C+U",note:"CIQUAL:98 USDA:98"},
+{name:"Crabe cuit",cat:"Fruits de mer",kcal:97,prot:18.5,carb:0.0,fat:2.0,src:"C+U",note:"CIQUAL:97 USDA:97"},
+{name:"Palourdes cuites",cat:"Fruits de mer",kcal:148,prot:25.5,carb:5.1,fat:2.0,src:"U",note:"USDA:148 — fer record"},
+
+// ═══ CHARCUTERIE (12) ═══
+{name:"Jambon blanc cuit dégraissé",cat:"Charcuterie",kcal:107,prot:18.8,carb:0.7,fat:3.0,src:"C+U",note:"CIQUAL:107 USDA:110 — sodium 1100mg"},
+{name:"Jambon de Paris sans couenne",cat:"Charcuterie",kcal:104,prot:17.6,carb:0.8,fat:3.3,src:"C",note:"CIQUAL:104"},
+{name:"Jambon blanc allégé",cat:"Charcuterie",kcal:89,prot:16.5,carb:1.5,fat:2.0,src:"C",note:"CIQUAL:89 — moins de sel"},
+{name:"Jambon cru (Bayonne/Parme)",cat:"Charcuterie",kcal:196,prot:24.5,carb:0.5,fat:10.5,src:"C+U",note:"CIQUAL:196 USDA:200 — sodium élevé"},
+{name:"Jambon cru dégraissé",cat:"Charcuterie",kcal:145,prot:27.0,carb:0.5,fat:3.5,src:"C",note:"CIQUAL:145"},
+{name:"Saucisse de volaille cuite",cat:"Charcuterie",kcal:184,prot:16.0,carb:1.5,fat:12.5,src:"C",note:"CIQUAL:184"},
+{name:"Saucisse de Strasbourg cuite",cat:"Charcuterie",kcal:285,prot:12.5,carb:2.5,fat:25.0,src:"C",note:"CIQUAL:285 — riche en graisses"},
+{name:"Chipolatas grillées",cat:"Charcuterie",kcal:295,prot:13.0,carb:1.5,fat:26.5,src:"C",note:"CIQUAL:295"},
+{name:"Merguez grillée",cat:"Charcuterie",kcal:287,prot:14.5,carb:1.0,fat:25.5,src:"C",note:"CIQUAL:287"},
+{name:"Lardons fumés cuits",cat:"Charcuterie",kcal:258,prot:14.5,carb:0.5,fat:22.0,src:"C",note:"CIQUAL:258 — graisses saturées"},
+{name:"Bacon grillé",cat:"Charcuterie",kcal:541,prot:37.0,carb:1.4,fat:42.0,src:"U",note:"USDA:541 — riche en sel,graisses"},
+{name:"Rillettes de porc",cat:"Charcuterie",kcal:430,prot:15.0,carb:0.5,fat:42.0,src:"C",note:"CIQUAL:430 — à limiter"},
+
+// ═══ LAITAGES (20) ═══
+{name:"Fromage blanc 0%",cat:"Laitages",kcal:46,prot:8.0,carb:3.8,fat:0.2,src:"C+U",note:"CIQUAL:46 USDA:46 — ★★★ caséine lente"},
+{name:"Fromage blanc 3,2%",cat:"Laitages",kcal:67,prot:7.0,carb:3.9,fat:2.5,src:"C",note:"CIQUAL:67"},
+{name:"Fromage blanc 20% MG",cat:"Laitages",kcal:113,prot:6.5,carb:3.5,fat:8.0,src:"C",note:"CIQUAL:113"},
+{name:"Yaourt grec nature 0%",cat:"Laitages",kcal:59,prot:10.2,carb:3.6,fat:0.4,src:"C+U",note:"CIQUAL:59 USDA:59 — ★★★ probiotiques"},
+{name:"Yaourt grec nature 5%",cat:"Laitages",kcal:115,prot:9.0,carb:3.6,fat:5.0,src:"U",note:"USDA:115"},
+{name:"Yaourt nature (lait entier)",cat:"Laitages",kcal:61,prot:3.5,carb:4.7,fat:3.0,src:"C",note:"CIQUAL:61"},
+{name:"Yaourt nature (lait écrémé)",cat:"Laitages",kcal:43,prot:4.0,carb:5.5,fat:0.1,src:"C",note:"CIQUAL:43"},
+{name:"Skyr nature 0%",cat:"Laitages",kcal:62,prot:11.0,carb:4.0,fat:0.2,src:"C",note:"CIQUAL:62 — très riche en protéines"},
+{name:"Cottage cheese",cat:"Laitages",kcal:98,prot:11.1,carb:3.4,fat:4.3,src:"C+U",note:"CIQUAL:98 USDA:98"},
+{name:"Ricotta",cat:"Laitages",kcal:174,prot:11.3,carb:3.0,fat:12.5,src:"C+U",note:"CIQUAL:174 USDA:174"},
+{name:"Mozzarella di bufala",cat:"Laitages",kcal:253,prot:16.7,carb:2.0,fat:20.0,src:"C",note:"CIQUAL:253"},
+{name:"Mozzarella allégée",cat:"Laitages",kcal:197,prot:18.0,carb:2.2,fat:12.5,src:"C",note:"CIQUAL:197"},
+{name:"Emmental râpé",cat:"Laitages",kcal:382,prot:28.6,carb:0.5,fat:29.5,src:"C",note:"CIQUAL:382 — calcium"},
+{name:"Gruyère râpé",cat:"Laitages",kcal:413,prot:29.8,carb:0.4,fat:32.5,src:"C",note:"CIQUAL:413"},
+{name:"Parmesan râpé",cat:"Laitages",kcal:392,prot:33.0,carb:3.2,fat:27.8,src:"C+U",note:"CIQUAL:392 USDA:392"},
+{name:"Feta",cat:"Laitages",kcal:265,prot:14.2,carb:4.1,fat:21.5,src:"C+U",note:"CIQUAL:265 USDA:264 — sodium élevé"},
+{name:"Camembert",cat:"Laitages",kcal:264,prot:19.8,carb:0.5,fat:20.0,src:"C",note:"CIQUAL:264"},
+{name:"Brie",cat:"Laitages",kcal:334,prot:20.7,carb:0.5,fat:27.7,src:"C",note:"CIQUAL:334"},
+{name:"Lait écrémé (0,1%)",cat:"Laitages",kcal:34,prot:3.4,carb:5.0,fat:0.1,src:"C",note:"CIQUAL:34"},
+{name:"Lait demi-écrémé",cat:"Laitages",kcal:46,prot:3.2,carb:4.8,fat:1.6,src:"C",note:"CIQUAL:46"},
+
+// ═══ LÉGUMES (45) ═══
+{name:"Haricots verts cuits",cat:"Légumes",kcal:35,prot:2.0,carb:5.8,fat:0.2,src:"C+U",note:"CIQUAL:35 USDA:35"},
+{name:"Courgette cuite",cat:"Légumes",kcal:17,prot:1.2,carb:2.2,fat:0.3,src:"C+U",note:"CIQUAL:17 USDA:17"},
+{name:"Épinards cuits",cat:"Légumes",kcal:22,prot:3.0,carb:0.4,fat:0.4,src:"C+U",note:"CIQUAL:22 USDA:23 — fer,magnésium"},
+{name:"Poivron rouge cru",cat:"Légumes",kcal:31,prot:1.0,carb:6.0,fat:0.3,src:"C+U",note:"CIQUAL:31 USDA:31 — vit.C record"},
+{name:"Poivron vert cru",cat:"Légumes",kcal:20,prot:0.9,carb:3.7,fat:0.2,src:"C",note:"CIQUAL:20"},
+{name:"Poivron jaune cru",cat:"Légumes",kcal:27,prot:1.0,carb:5.3,fat:0.2,src:"U",note:"USDA:27"},
+{name:"Concombre cru",cat:"Légumes",kcal:15,prot:0.7,carb:2.2,fat:0.1,src:"C+U",note:"CIQUAL:15 USDA:15 — 96% eau"},
+{name:"Tomate crue",cat:"Légumes",kcal:18,prot:0.9,carb:3.1,fat:0.2,src:"C+U",note:"CIQUAL:18 USDA:18 — lycopène"},
+{name:"Tomates cerises",cat:"Légumes",kcal:20,prot:1.0,carb:3.5,fat:0.2,src:"C",note:"CIQUAL:20"},
+{name:"Tomates pelées en boîte",cat:"Légumes",kcal:20,prot:0.9,carb:3.8,fat:0.2,src:"C",note:"CIQUAL:20 — pratique"},
+{name:"Champignons de Paris cuits",cat:"Légumes",kcal:28,prot:3.6,carb:2.2,fat:0.4,src:"C+U",note:"CIQUAL:28 USDA:28 — vit.D"},
+{name:"Champignons de Paris crus",cat:"Légumes",kcal:22,prot:3.1,carb:2.1,fat:0.3,src:"C",note:"CIQUAL:22"},
+{name:"Shiitaké cuit",cat:"Légumes",kcal:56,prot:1.6,carb:14.4,fat:0.2,src:"U",note:"USDA:56 — immunité"},
+{name:"Asperges cuites",cat:"Légumes",kcal:22,prot:2.4,carb:2.0,fat:0.2,src:"C+U",note:"CIQUAL:22 USDA:22"},
+{name:"Salade verte mélangée",cat:"Légumes",kcal:14,prot:1.4,carb:1.6,fat:0.2,src:"C",note:"CIQUAL:14"},
+{name:"Radis cru",cat:"Légumes",kcal:16,prot:0.7,carb:1.9,fat:0.1,src:"C",note:"CIQUAL:16"},
+{name:"Céleri branche cru",cat:"Légumes",kcal:14,prot:0.7,carb:1.8,fat:0.2,src:"C+U",note:"CIQUAL:14 USDA:14"},
+{name:"Poireau cuit",cat:"Légumes",kcal:29,prot:1.5,carb:4.7,fat:0.3,src:"C",note:"CIQUAL:29 — prébiotiques"},
+{name:"Fenouil cru",cat:"Légumes",kcal:25,prot:1.2,carb:3.8,fat:0.2,src:"C",note:"CIQUAL:25 — digestif"},
+{name:"Aubergine cuite",cat:"Légumes",kcal:33,prot:0.8,carb:5.9,fat:0.4,src:"C+U",note:"CIQUAL:33 USDA:33"},
+{name:"Betterave rouge cuite",cat:"Légumes",kcal:44,prot:1.7,carb:9.6,fat:0.1,src:"C",note:"CIQUAL:44 — IG monte à la cuisson"},
+{name:"Carotte crue",cat:"Légumes",kcal:41,prot:0.9,carb:9.6,fat:0.2,src:"C+U",note:"CIQUAL:41 USDA:41 — bêta-carotène"},
+{name:"Carotte cuite",cat:"Légumes",kcal:35,prot:0.8,carb:8.2,fat:0.2,src:"C",note:"CIQUAL:35"},
+{name:"Navet cuit",cat:"Légumes",kcal:28,prot:0.9,carb:5.7,fat:0.1,src:"C",note:"CIQUAL:28"},
+{name:"Blette cuite",cat:"Légumes",kcal:20,prot:1.8,carb:2.1,fat:0.2,src:"C",note:"CIQUAL:20 — magnésium"},
+{name:"Endive crue",cat:"Légumes",kcal:17,prot:1.0,carb:2.0,fat:0.1,src:"C",note:"CIQUAL:17"},
+{name:"Roquette crue",cat:"Légumes",kcal:25,prot:2.6,carb:2.1,fat:0.7,src:"C+U",note:"CIQUAL:25 USDA:25 — vit.K"},
+{name:"Cresson cru",cat:"Légumes",kcal:22,prot:2.3,carb:0.7,fat:0.3,src:"C",note:"CIQUAL:22 — vit.C,fer"},
+{name:"Artichaut cuit",cat:"Légumes",kcal:47,prot:3.3,carb:6.0,fat:0.2,src:"C+U",note:"CIQUAL:47 USDA:48 — prébiotiques"},
+{name:"Chou-fleur cuit",cat:"Légumes",kcal:22,prot:2.0,carb:2.5,fat:0.3,src:"C+U",note:"CIQUAL:22 USDA:23"},
+{name:"Chou rouge cru",cat:"Légumes",kcal:31,prot:1.4,carb:5.0,fat:0.2,src:"C",note:"CIQUAL:31 — anthocyanes"},
+{name:"Chou blanc cuit",cat:"Légumes",kcal:24,prot:1.5,carb:3.5,fat:0.2,src:"C",note:"CIQUAL:24"},
+{name:"Céleri-rave cuit",cat:"Légumes",kcal:39,prot:1.5,carb:7.0,fat:0.3,src:"C",note:"CIQUAL:39"},
+{name:"Potiron/Courge cuit",cat:"Légumes",kcal:26,prot:0.9,carb:5.0,fat:0.1,src:"C+U",note:"CIQUAL:26 USDA:26 — bêta-carotène"},
+{name:"Courgette ronde farcie (nature)",cat:"Légumes",kcal:25,prot:1.8,carb:3.5,fat:0.5,src:"C",note:"CIQUAL:25"},
+{name:"Épinards crus",cat:"Légumes",kcal:18,prot:2.9,carb:0.4,fat:0.3,src:"C",note:"CIQUAL:18"},
+{name:"Maïs doux en boîte",cat:"Légumes",kcal:99,prot:2.5,carb:19.5,fat:1.0,src:"C",note:"CIQUAL:99 — IG 55, riche en glucides"},
+{name:"Petit pois cuit",cat:"Légumes",kcal:69,prot:5.4,carb:7.5,fat:0.4,src:"C+U",note:"CIQUAL:69 USDA:69 — protéines végétales"},
+{name:"Petits pois surgeles cuits",cat:"Légumes",kcal:65,prot:5.0,carb:7.0,fat:0.4,src:"C",note:"CIQUAL:65"},
+{name:"Oignon cru",cat:"Légumes",kcal:40,prot:1.1,carb:9.3,fat:0.1,src:"C+U",note:"CIQUAL:40 USDA:40 — quercétine"},
+{name:"Oignon cuit",cat:"Légumes",kcal:44,prot:1.2,carb:10.2,fat:0.1,src:"C",note:"CIQUAL:44"},
+{name:"Échalote crue",cat:"Légumes",kcal:72,prot:2.5,carb:16.8,fat:0.1,src:"C",note:"CIQUAL:72"},
+{name:"Ail cru",cat:"Légumes",kcal:149,prot:6.4,carb:33.1,fat:0.5,src:"C+U",note:"CIQUAL:149 USDA:149 — allicine (1 gousse≈5g)"},
+{name:"Gingembre frais",cat:"Légumes",kcal:80,prot:1.8,carb:17.8,fat:0.8,src:"U",note:"USDA:80 — digestif"},
+{name:"Avocat chair",cat:"Légumes",kcal:160,prot:2.0,carb:8.5,fat:14.7,src:"C+U",note:"CIQUAL:160 USDA:160 — oméga-9"},
+
+// ═══ LÉGUMINEUSES (10) ═══
+{name:"Lentilles corail cuites",cat:"Légumineuses",kcal:116,prot:9.0,carb:20.1,fat:0.4,src:"C+U",note:"CIQUAL:116 USDA:116 — IG 26, fer"},
+{name:"Lentilles vertes cuites",cat:"Légumineuses",kcal:116,prot:9.0,carb:20.0,fat:0.4,src:"C",note:"CIQUAL:116 — fibres"},
+{name:"Lentilles beluga cuites",cat:"Légumineuses",kcal:116,prot:9.0,carb:20.0,fat:0.4,src:"U",note:"USDA:116"},
+{name:"Pois chiches cuits",cat:"Légumineuses",kcal:164,prot:8.9,carb:27.4,fat:2.6,src:"C+U",note:"CIQUAL:164 USDA:164 — IG 28"},
+{name:"Haricots rouges cuits",cat:"Légumineuses",kcal:127,prot:8.7,carb:22.8,fat:0.5,src:"C+U",note:"CIQUAL:127 USDA:127 — fer"},
+{name:"Haricots blancs cuits",cat:"Légumineuses",kcal:114,prot:7.0,carb:20.4,fat:0.4,src:"C",note:"CIQUAL:114"},
+{name:"Haricots noirs cuits",cat:"Légumineuses",kcal:132,prot:8.9,carb:23.7,fat:0.5,src:"U",note:"USDA:132"},
+{name:"Pois cassés cuits",cat:"Légumineuses",kcal:118,prot:8.3,carb:21.1,fat:0.4,src:"C",note:"CIQUAL:118"},
+{name:"Edamame (soja vert) cuit",cat:"Légumineuses",kcal:121,prot:11.9,carb:8.9,fat:5.2,src:"U",note:"USDA:121 — protéines complètes"},
+{name:"Tofu ferme",cat:"Légumineuses",kcal:76,prot:8.1,carb:1.9,fat:4.2,src:"C+U",note:"CIQUAL:76 USDA:76"},
+
+// ═══ FÉCULENTS (22) ═══
+{name:"Riz blanc cuit",cat:"Féculents",kcal:130,prot:2.7,carb:28.2,fat:0.3,src:"C+U",note:"CIQUAL:130 USDA:130 — IG 64"},
+{name:"Riz complet cuit",cat:"Féculents",kcal:112,prot:2.6,carb:23.5,fat:0.9,src:"C+U",note:"CIQUAL:112 USDA:111 — IG 50, fibres"},
+{name:"Riz basmati cuit",cat:"Féculents",kcal:129,prot:2.7,carb:27.9,fat:0.2,src:"U",note:"USDA:129 — IG 52"},
+{name:"Riz sauvage cuit",cat:"Féculents",kcal:101,prot:3.9,carb:21.3,fat:0.3,src:"U",note:"USDA:101 — IG 45, magnésium"},
+{name:"Pâtes blanches cuites al dente",cat:"Féculents",kcal:131,prot:4.8,carb:26.0,fat:0.9,src:"C+U",note:"CIQUAL:131 USDA:131 — IG 45"},
+{name:"Pâtes complètes cuites",cat:"Féculents",kcal:124,prot:4.5,carb:23.2,fat:1.1,src:"C",note:"CIQUAL:124 — IG 42, fibres"},
+{name:"Pâtes de légumineuses cuites",cat:"Féculents",kcal:124,prot:8.0,carb:22.0,fat:1.0,src:"U",note:"USDA approx — plus protéinées"},
+{name:"Quinoa cuit",cat:"Féculents",kcal:120,prot:4.4,carb:21.3,fat:1.9,src:"C+U+O",note:"CIQUAL:120 USDA:120 OMS:118"},
+{name:"Boulgour cuit",cat:"Féculents",kcal:83,prot:3.1,carb:18.6,fat:0.2,src:"C+U",note:"CIQUAL:83 USDA:83 — IG 46"},
+{name:"Couscous cuit",cat:"Féculents",kcal:112,prot:3.8,carb:23.2,fat:0.2,src:"C",note:"CIQUAL:112 — IG 60"},
+{name:"Patate douce vapeur",cat:"Féculents",kcal:86,prot:1.6,carb:20.1,fat:0.1,src:"C+U+O",note:"CIQUAL:86 USDA:86 OMS:86 — IG 44 ★"},
+{name:"Pomme de terre vapeur avec peau",cat:"Féculents",kcal:87,prot:1.9,carb:20.1,fat:0.1,src:"C+U",note:"CIQUAL:87 USDA:87 — IG 65"},
+{name:"Flocons d'avoine crus",cat:"Féculents",kcal:367,prot:13.2,carb:55.7,fat:6.9,src:"C+U",note:"CIQUAL:367 USDA:379 — IG 55 (diff. notable)"},
+{name:"Flocons d'avoine porridge cuit",cat:"Féculents",kcal:71,prot:2.5,carb:12.1,fat:1.4,src:"C",note:"CIQUAL estimé"},
+{name:"Pain complet tranches",cat:"Féculents",kcal:247,prot:9.5,carb:44.4,fat:2.5,src:"C",note:"CIQUAL:247 — IG 51 (1 tranche≈30g)"},
+{name:"Pain de seigle",cat:"Féculents",kcal:258,prot:8.5,carb:48.0,fat:1.7,src:"C",note:"CIQUAL:258 — IG 41"},
+{name:"Pain complet aux céréales",cat:"Féculents",kcal:246,prot:10.5,carb:40.0,fat:4.0,src:"C",note:"CIQUAL:246"},
+{name:"Wrap/Tortilla blé complet",cat:"Féculents",kcal:265,prot:8.5,carb:43.0,fat:6.5,src:"U",note:"USDA:265 (1 tortilla≈50g)"},
+{name:"Semoule fine cuite",cat:"Féculents",kcal:112,prot:3.8,carb:23.0,fat:0.2,src:"C",note:"CIQUAL:112"},
+{name:"Galette de sarrasin",cat:"Féculents",kcal:211,prot:4.5,carb:44.0,fat:1.5,src:"C",note:"CIQUAL:211 — sans gluten"},
+{name:"Muesli sans sucre ajouté",cat:"Féculents",kcal:357,prot:10.5,carb:56.5,fat:7.5,src:"C",note:"CIQUAL:357 (30g typique)"},
+{name:"Polenta cuite",cat:"Féculents",kcal:70,prot:1.7,carb:15.5,fat:0.4,src:"U",note:"USDA:70 — IG 68"},
+
+// ═══ LIPIDES (14) ═══
+{name:"Avocat chair",cat:"Lipides",kcal:160,prot:2.0,carb:8.5,fat:14.7,src:"C+U",note:"CIQUAL:160 USDA:160 — oméga-9,K"},
+{name:"Huile d'olive extra-vierge",cat:"Lipides",kcal:884,prot:0.0,carb:0.0,fat:100.0,src:"C+U",note:"CIQUAL:884 USDA:884 — polyphénols"},
+{name:"Huile de colza",cat:"Lipides",kcal:884,prot:0.0,carb:0.0,fat:100.0,src:"C",note:"CIQUAL:884 — meilleur ratio oméga-3/6"},
+{name:"Huile de noix",cat:"Lipides",kcal:884,prot:0.0,carb:0.0,fat:100.0,src:"C",note:"CIQUAL:884 — oméga-3 ALA"},
+{name:"Huile de coco vierge",cat:"Lipides",kcal:862,prot:0.0,carb:0.0,fat:99.1,src:"U",note:"USDA:862 — MCT"},
+{name:"Beurre doux",cat:"Lipides",kcal:717,prot:0.6,carb:0.6,fat:81.1,src:"C+U",note:"CIQUAL:717 USDA:717 — limiter"},
+{name:"Beurre allégé 40%",cat:"Lipides",kcal:360,prot:0.5,carb:0.5,fat:40.0,src:"C",note:"CIQUAL:360"},
+{name:"Amandes brutes",cat:"Lipides",kcal:579,prot:21.2,carb:21.6,fat:49.9,src:"C+U",note:"CIQUAL:579 USDA:579 — vit.E"},
+{name:"Noix cerneaux",cat:"Lipides",kcal:654,prot:15.2,carb:13.7,fat:65.2,src:"C+U",note:"CIQUAL:654 USDA:654 — oméga-3 ALA"},
+{name:"Noisettes brutes",cat:"Lipides",kcal:628,prot:14.9,carb:16.7,fat:60.8,src:"C+U",note:"CIQUAL:628 USDA:628 — vit.E"},
+{name:"Noix de cajou brutes",cat:"Lipides",kcal:553,prot:18.2,carb:30.2,fat:43.8,src:"C+U",note:"CIQUAL:553 USDA:553 — magnésium"},
+{name:"Graines de chia",cat:"Lipides",kcal:486,prot:16.5,carb:42.1,fat:30.7,src:"U",note:"USDA:486 — fibres,oméga-3"},
+{name:"Graines de lin moulues",cat:"Lipides",kcal:534,prot:18.3,carb:28.9,fat:42.2,src:"U",note:"USDA:534 — oméga-3"},
+{name:"Graines de courge",cat:"Lipides",kcal:559,prot:30.2,carb:10.7,fat:49.1,src:"U",note:"USDA:559 — zinc"},
+
+// ═══ FRUITS sans banane (28) ═══
+{name:"Pomme avec peau",cat:"Fruits",kcal:52,prot:0.3,carb:13.8,fat:0.2,src:"C+U",note:"CIQUAL:52 USDA:52 — IG 38"},
+{name:"Poire",cat:"Fruits",kcal:57,prot:0.4,carb:13.7,fat:0.1,src:"C+U",note:"CIQUAL:57 USDA:57"},
+{name:"Orange",cat:"Fruits",kcal:47,prot:0.9,carb:11.8,fat:0.1,src:"C+U",note:"CIQUAL:47 USDA:47 — vit.C, IG 43"},
+{name:"Pamplemousse",cat:"Fruits",kcal:32,prot:0.6,carb:6.5,fat:0.1,src:"C+U",note:"CIQUAL:32 USDA:32 — IG 25"},
+{name:"Mandarine/Clémentine",cat:"Fruits",kcal:53,prot:0.7,carb:12.0,fat:0.3,src:"C",note:"CIQUAL:53 — vit.C"},
+{name:"Citron entier",cat:"Fruits",kcal:29,prot:1.1,carb:9.3,fat:0.3,src:"C",note:"CIQUAL:29 — vit.C"},
+{name:"Kiwi",cat:"Fruits",kcal:61,prot:1.1,carb:14.7,fat:0.5,src:"C+U",note:"CIQUAL:61 USDA:61 — vit.C record"},
+{name:"Fraises",cat:"Fruits",kcal:32,prot:0.7,carb:7.7,fat:0.3,src:"C+U",note:"CIQUAL:32 USDA:32 — IG 25"},
+{name:"Myrtilles",cat:"Fruits",kcal:57,prot:0.7,carb:14.5,fat:0.3,src:"C+U",note:"CIQUAL:57 USDA:57 — antioxydants"},
+{name:"Framboises",cat:"Fruits",kcal:52,prot:1.2,carb:11.9,fat:0.7,src:"C+U",note:"CIQUAL:52 USDA:52 — IG 25"},
+{name:"Mûres",cat:"Fruits",kcal:43,prot:1.4,carb:9.6,fat:0.5,src:"C+U",note:"CIQUAL:43 USDA:43"},
+{name:"Cassis",cat:"Fruits",kcal:63,prot:1.4,carb:13.8,fat:0.4,src:"C",note:"CIQUAL:63 — vit.C très élevée"},
+{name:"Abricot",cat:"Fruits",kcal:48,prot:1.4,carb:9.1,fat:0.4,src:"C+U",note:"CIQUAL:48 USDA:48 — bêta-carotène"},
+{name:"Pêche",cat:"Fruits",kcal:39,prot:0.9,carb:9.5,fat:0.3,src:"C",note:"CIQUAL:39 — IG 42"},
+{name:"Nectarine",cat:"Fruits",kcal:44,prot:1.1,carb:10.6,fat:0.3,src:"C",note:"CIQUAL:44"},
+{name:"Prune",cat:"Fruits",kcal:46,prot:0.7,carb:11.4,fat:0.3,src:"C+U",note:"CIQUAL:46 — digestion"},
+{name:"Cerise",cat:"Fruits",kcal:63,prot:1.1,carb:16.0,fat:0.2,src:"C+U",note:"CIQUAL:63 USDA:63 — IG 22"},
+{name:"Raisin blanc/noir",cat:"Fruits",kcal:69,prot:0.6,carb:18.1,fat:0.2,src:"C",note:"CIQUAL:69 — IG 45"},
+{name:"Melon",cat:"Fruits",kcal:34,prot:0.9,carb:7.6,fat:0.2,src:"C+U",note:"CIQUAL:34 — bêta-carotène"},
+{name:"Pastèque",cat:"Fruits",kcal:30,prot:0.6,carb:7.6,fat:0.2,src:"C+U",note:"CIQUAL:30 — 92% eau"},
+{name:"Ananas frais",cat:"Fruits",kcal:50,prot:0.5,carb:13.1,fat:0.1,src:"C+U",note:"CIQUAL:50 USDA:50 — IG 66"},
+{name:"Mangue fraîche",cat:"Fruits",kcal:60,prot:0.8,carb:14.9,fat:0.4,src:"C+U",note:"CIQUAL:60 USDA:60 — vit.C, IG 51"},
+{name:"Kaki",cat:"Fruits",kcal:70,prot:0.6,carb:18.6,fat:0.2,src:"C",note:"CIQUAL:70 — vit.A"},
+{name:"Figue fraîche",cat:"Fruits",kcal:74,prot:0.8,carb:19.2,fat:0.3,src:"C",note:"CIQUAL:74 — potassium"},
+{name:"Grenade",cat:"Fruits",kcal:83,prot:1.7,carb:18.7,fat:1.2,src:"U",note:"USDA:83 — polyphénols"},
+{name:"Litchi",cat:"Fruits",kcal:66,prot:0.8,carb:16.5,fat:0.4,src:"C",note:"CIQUAL:66 — vit.C"},
+{name:"Papaye",cat:"Fruits",kcal:43,prot:0.5,carb:10.8,fat:0.3,src:"U",note:"USDA:43 — papaïne, digestif"},
+{name:"Coings cuits",cat:"Fruits",kcal:45,prot:0.4,carb:11.2,fat:0.1,src:"C",note:"CIQUAL:45 — pectine"},
+
+// ═══ CONDIMENTS (22) ═══
+{name:"Moutarde jaune classique",cat:"Condiments",kcal:66,prot:4.4,carb:5.8,fat:3.3,src:"C",note:"CIQUAL:66 — 1cc≈5g"},
+{name:"Moutarde à l'ancienne",cat:"Condiments",kcal:100,prot:3.6,carb:7.5,fat:7.0,src:"C",note:"CIQUAL:100"},
+{name:"Vinaigre de cidre",cat:"Condiments",kcal:21,prot:0.0,carb:5.0,fat:0.0,src:"U",note:"USDA:21 — glycémie"},
+{name:"Vinaigre balsamique",cat:"Condiments",kcal:88,prot:0.5,carb:17.0,fat:0.0,src:"U",note:"USDA:88 — doser"},
+{name:"Vinaigre de vin rouge",cat:"Condiments",kcal:19,prot:0.0,carb:0.3,fat:0.0,src:"U",note:"USDA:19"},
+{name:"Sauce soja légère réduite sel",cat:"Condiments",kcal:60,prot:5.7,carb:7.0,fat:0.1,src:"U",note:"USDA:60 — sodium"},
+{name:"Sauce tomate nature sans sucre",cat:"Condiments",kcal:29,prot:1.6,carb:5.9,fat:0.2,src:"C",note:"CIQUAL:29"},
+{name:"Concentré de tomates",cat:"Condiments",kcal:71,prot:3.8,carb:13.0,fat:0.4,src:"C",note:"CIQUAL:71 — lycopène concentré"},
+{name:"Citron jus pressé",cat:"Condiments",kcal:22,prot:0.4,carb:6.9,fat:0.2,src:"C",note:"CIQUAL:22 — vit.C"},
+{name:"Persil frais",cat:"Condiments",kcal:36,prot:3.0,carb:6.3,fat:0.8,src:"C",note:"CIQUAL:36 — vit.C,K"},
+{name:"Basilic frais",cat:"Condiments",kcal:22,prot:3.2,carb:2.7,fat:0.6,src:"U",note:"USDA:22"},
+{name:"Coriandre fraîche",cat:"Condiments",kcal:23,prot:2.1,carb:3.7,fat:0.5,src:"U",note:"USDA:23"},
+{name:"Curcuma poudre",cat:"Condiments",kcal:354,prot:7.8,carb:64.9,fat:9.9,src:"U",note:"USDA:354 — curcumine (1cc≈3g)"},
+{name:"Cannelle poudre",cat:"Condiments",kcal:247,prot:4.0,carb:80.6,fat:1.2,src:"U",note:"USDA:247 — glycémie (1cc≈3g)"},
+{name:"Poivre noir poudre",cat:"Condiments",kcal:251,prot:10.4,carb:63.9,fat:3.3,src:"U",note:"USDA:251 — pipérine (1cc≈2g)"},
+{name:"Sel de table",cat:"Condiments",kcal:0,prot:0.0,carb:0.0,fat:0.0,src:"C+U",note:"Max 5g/jour — hypertension"},
+{name:"Herbes de Provence sèches",cat:"Condiments",kcal:259,prot:12.0,carb:44.0,fat:7.0,src:"C",note:"CIQUAL approx"},
+{name:"Paprika poudre",cat:"Condiments",kcal:282,prot:14.1,carb:53.9,fat:12.9,src:"U",note:"USDA:282 — vit.A (1cc≈2g)"},
+{name:"Cumin poudre",cat:"Condiments",kcal:375,prot:17.8,carb:44.2,fat:22.3,src:"U",note:"USDA:375 — digestion"},
+{name:"Sauce worcestershire",cat:"Condiments",kcal:78,prot:1.3,carb:19.2,fat:0.1,src:"U",note:"USDA:78 — sodium (1cc≈5g)"},
+{name:"Levure nutritionnelle",cat:"Condiments",kcal:325,prot:40.0,carb:33.5,fat:5.5,src:"U",note:"USDA:325 — B12,protéines (2cc≈10g)"},
+{name:"Tahini (purée sésame)",cat:"Condiments",kcal:595,prot:17.0,carb:21.2,fat:53.8,src:"U",note:"USDA:595 — calcium,oméga-6"},
+
+// ═══ DIVERS / AJOUTS PERSONNALISÉS ═══
+{name:"Blédine chocolat (céréales bébé)",cat:"Féculents",kcal:396,prot:10.8,carb:80.75,fat:2.14,src:"C",note:"Blédina — sans sucres ajoutés, blé+riz+cacao. 396kcal/100g. 1 biberon 6-8 mois ≈ 210ml lait + 4 mesurettes"},
+
+// ═══ BOISSONS (10) ═══
+{name:"Eau minérale plate",cat:"Boissons",kcal:0,prot:0.0,carb:0.0,fat:0.0,src:"C+U",note:"0 kcal — minimum 1,8L/j"},
+{name:"Eau gazeuse nature",cat:"Boissons",kcal:0,prot:0.0,carb:0.0,fat:0.0,src:"C",note:"0 kcal — réduit la faim"},
+{name:"Café expresso sans sucre",cat:"Boissons",kcal:9,prot:0.1,carb:1.7,fat:0.0,src:"C",note:"CIQUAL:9/100ml"},
+{name:"Thé vert infusé sans sucre",cat:"Boissons",kcal:1,prot:0.0,carb:0.2,fat:0.0,src:"C",note:"CIQUAL:1 — EGCG"},
+{name:"Thé noir infusé sans sucre",cat:"Boissons",kcal:1,prot:0.1,carb:0.3,fat:0.0,src:"C",note:"CIQUAL:1"},
+{name:"Infusion camomille/menthe",cat:"Boissons",kcal:2,prot:0.0,carb:0.4,fat:0.0,src:"C",note:"CIQUAL approx — digestif"},
+{name:"Lait végétal amande non sucré",cat:"Boissons",kcal:15,prot:0.6,carb:0.3,fat:1.1,src:"U",note:"USDA:15/100ml"},
+{name:"Lait végétal soja non sucré",cat:"Boissons",kcal:33,prot:3.0,carb:1.8,fat:1.8,src:"U",note:"USDA:33/100ml"},
+{name:"Bouillon de légumes maison",cat:"Boissons",kcal:12,prot:0.5,carb:1.8,fat:0.2,src:"C",note:"CIQUAL approx — coupe-faim"},
+{name:"Jus de citron sans sucre",cat:"Boissons",kcal:22,prot:0.4,carb:6.9,fat:0.2,src:"C",note:"CIQUAL:22"},
+];
+
+// ════════ CIBLES JOURNALIÈRES ════════
+const TARGETS = {kcal:1295, prot:105, carb:75, fat:40, protMax:130, carbMax:90, fatMax:50};
+let dailyLog = JSON.parse(localStorage.getItem('nc_log_'+today())||'[]');
+
+function today(){return new Date().toISOString().slice(0,10)}
+function saveLog(){localStorage.setItem('nc_log_'+today(), JSON.stringify(dailyLog));}
+function getTotals(){
+  return dailyLog.reduce((a,e)=>({
+    kcal:a.kcal+e.kcal, prot:a.prot+e.prot, carb:a.carb+e.carb, fat:a.fat+e.fat
+  }),{kcal:0,prot:0,carb:0,fat:0});
+}
+
+// ════════ COMPTEUR UI ════════
+function updateCounterUI(){
+  const t = getTotals();
+  document.getElementById('chip-today').textContent = '📅 Aujourd\'hui : '+Math.round(t.kcal)+' kcal';
+
+  // Rings
+  const items = [
+    {id:'k',val:t.kcal,max:TARGETS.kcal,hard:TARGETS.kcal*1.1,color:'#B85540',disp:Math.round(t.kcal)+'',unit:'kcal',remain:Math.round(TARGETS.kcal-t.kcal)+' kcal restantes'},
+    {id:'p',val:t.prot,max:TARGETS.prot,hard:TARGETS.protMax,color:'#C49A4A',disp:Math.round(t.prot)+'g',unit:'g',remain:Math.round(Math.max(0,TARGETS.prot-t.prot))+'g à atteindre'},
+    {id:'c',val:t.carb,max:TARGETS.carb,hard:TARGETS.carbMax,color:'#3D6B4A',disp:Math.round(t.carb)+'g',unit:'g',remain:Math.round(Math.max(0,TARGETS.carb-t.carb))+'g à atteindre'},
+    {id:'f',val:t.fat,max:TARGETS.fat,hard:TARGETS.fatMax,color:'#3A5F8A',disp:Math.round(t.fat)+'g',unit:'g',remain:Math.round(Math.max(0,TARGETS.fat-t.fat))+'g à atteindre'},
+  ];
+  items.forEach(i=>{
+    const pct = Math.min(100, Math.round((i.val/i.hard)*100));
+    const over = i.val > i.hard;
+    const good = i.id==='p' ? i.val>=TARGETS.prot : i.val<=i.hard;
+    const ring = document.getElementById('ring-'+i.id);
+    const circ = 175.9;
+    ring.style.strokeDashoffset = circ - (circ * Math.min(1, i.val/i.hard));
+    ring.style.stroke = over ? '#B85540' : i.color;
+    document.getElementById('rc-'+i.id).textContent = pct+'%';
+    document.getElementById('cv-'+i.id).textContent = i.disp;
+    document.getElementById('cp-'+i.id).textContent = over ? '⚠️ DÉPASSÉ !' : i.remain;
+    document.getElementById('cp-'+i.id).style.color = over ? 'var(--red)' : (good ? 'var(--green)' : 'var(--muted)');
+    const cm = document.getElementById('cm-'+i.id);
+    cm.className = 'counter-macro '+(over?'over':(good?'ok':'warn'));
+  });
+  renderLog();
+}
+
+function renderLog(){
+  const meals = ['Petit-déjeuner','Déjeuner','Collation','Dîner'];
+  const icons = {'Petit-déjeuner':'🌅','Déjeuner':'☀️','Collation':'🕓','Dîner':'🌙'};
+  let html = '';
+  meals.forEach(meal=>{
+    const entries = dailyLog.filter(e=>e.meal===meal);
+    if(!entries.length) return;
+    let mk=0,mp=0,mc=0,mf=0;
+    entries.forEach(e=>{mk+=e.kcal;mp+=e.prot;mc+=e.carb;mf+=e.fat;});
+    html += `<div class="card" style="margin-bottom:14px">
+      <div class="card-title">${icons[meal]||'🍽'} ${meal} — ${Math.round(mk)} kcal · P:${mp.toFixed(0)}g C:${mc.toFixed(0)}g L:${mf.toFixed(0)}g</div>
+      ${entries.map((e,i)=>`<div class="log-item">
+        <div style="flex:1">
+          <div class="log-food">${e.name}</div>
+          <div class="log-qty">${e.qty}g</div>
+        </div>
+        <div class="log-macros">
+          <span class="badge bp">P ${e.prot.toFixed(1)}g</span>
+          <span class="badge bc">C ${e.carb.toFixed(1)}g</span>
+          <span class="badge bf">L ${e.fat.toFixed(1)}g</span>
+          <span class="badge bk">${e.kcal} kcal</span>
+        </div>
+        <button class="log-del" onclick="removeEntry(${dailyLog.indexOf(e)})">✕</button>
+      </div>`).join('')}
+    </div>`;
+  });
+  if(!html) html = `<div style="text-align:center;padding:30px;color:var(--muted);font-size:13.5px">Aucun aliment enregistré aujourd'hui.<br>Utilise le formulaire ci-dessus pour commencer !</div>`;
+  document.getElementById('log-container').innerHTML = html;
+}
+
+// ═══ RECHERCHE RAPIDE ALIMENT ═══
+let selectedFood = null;
+let searchDropdownIdx = -1;
+
+function searchFoodLive(val){
+  const dd = document.getElementById('food-dropdown');
+  const q = val.toLowerCase().trim();
+  if(q.length < 2){ dd.style.display='none'; selectedFood=null; updateAddPreview(); return; }
+  const results = FOODS.filter(f=>
+    f.name.toLowerCase().includes(q) ||
+    f.cat.toLowerCase().includes(q) ||
+    f.note.toLowerCase().includes(q)
+  ).slice(0,12);
+  if(!results.length){ dd.style.display='none'; return; }
+  searchDropdownIdx = -1;
+  dd.style.display = 'block';
+  dd.innerHTML = results.map((f,i)=>`
+    <div class="dd-item" data-idx="${i}" onclick="selectFoodItem('${f.name.replace(/'/g,"\'")}')"
+      style="padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--border);font-size:13px;transition:background .15s">
+      <div style="font-weight:600">${f.name}</div>
+      <div style="font-size:11px;color:var(--muted);display:flex;gap:8px;margin-top:2px">
+        <span style="color:var(--brown)">P ${f.prot}g</span>
+        <span style="color:var(--green)">C ${f.carb}g</span>
+        <span style="color:var(--blue)">L ${f.fat}g</span>
+        <span style="color:var(--red)">${f.kcal} kcal</span>
+        <span style="color:var(--muted)">${f.cat}</span>
+      </div>
+    </div>`).join('');
+  dd.querySelectorAll('.dd-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>el.style.background='var(--warm)');
+    el.addEventListener('mouseleave',()=>el.style.background='white');
+  });
+  // Store results for keyboard nav
+  dd._results = results;
+}
+
+function handleFoodSearchKey(e){
+  const dd = document.getElementById('food-dropdown');
+  const items = dd.querySelectorAll('.dd-item');
+  if(!items.length) return;
+  if(e.key==='ArrowDown'){
+    e.preventDefault();
+    searchDropdownIdx = Math.min(searchDropdownIdx+1, items.length-1);
+    items.forEach((el,i)=>el.style.background=i===searchDropdownIdx?'var(--warm)':'white');
+  } else if(e.key==='ArrowUp'){
+    e.preventDefault();
+    searchDropdownIdx = Math.max(searchDropdownIdx-1, 0);
+    items.forEach((el,i)=>el.style.background=i===searchDropdownIdx?'var(--warm)':'white');
+  } else if(e.key==='Enter'){
+    e.preventDefault();
+    if(searchDropdownIdx>=0 && dd._results && dd._results[searchDropdownIdx]){
+      selectFoodItem(dd._results[searchDropdownIdx].name);
+    } else if(dd._results && dd._results[0]){
+      selectFoodItem(dd._results[0].name);
+    }
+  } else if(e.key==='Escape'){
+    dd.style.display='none';
+  }
+}
+
+function selectFoodItem(fname){
+  selectedFood = FOODS.find(f=>f.name===fname);
+  document.getElementById('food-search-input').value = fname;
+  document.getElementById('food-dropdown').style.display='none';
+  updateAddPreview();
+  document.getElementById('add-qty').focus();
+}
+
+// Fermer dropdown si clic ailleurs
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#food-search-input') && !e.target.closest('#food-dropdown')){
+    const dd = document.getElementById('food-dropdown');
+    if(dd) dd.style.display='none';
+  }
+});
+
+function updateAddPreview(){
+  const qty = +document.getElementById('add-qty').value || 100;
+  if(!selectedFood){
+    document.getElementById("add-preview").textContent="← Tape le nom d'un aliment (ex: poulet, thon, yaourt...)";
+    return;
+  }
+  const m = qty/100;
+  document.getElementById('add-preview').innerHTML = `
+    <strong>${selectedFood.name}</strong> — ${qty}g :
+    <span class="badge bk">${Math.round(selectedFood.kcal*m)} kcal</span>
+    <span class="badge bp">P ${(selectedFood.prot*m).toFixed(1)}g</span>
+    <span class="badge bc">C ${(selectedFood.carb*m).toFixed(1)}g</span>
+    <span class="badge bf">L ${(selectedFood.fat*m).toFixed(1)}g</span>
+    <span style="font-size:11px;color:var(--muted);margin-left:6px">${selectedFood.note}</span>`;
+}
+
+function populateFoodSelect(){ /* remplacé par recherche live */ }
+
+function addFoodToLog(){
+  const qty = +document.getElementById('add-qty').value;
+  const meal = document.getElementById('add-meal-type').value;
+  if(!selectedFood){ alert('Tape et sélectionne un aliment dans la liste !'); return; }
+  if(!qty){ alert('Entre une quantité en grammes !'); return; }
+  const m = qty/100;
+  dailyLog.push({name:selectedFood.name, qty, meal,
+    kcal:Math.round(selectedFood.kcal*m),
+    prot:+(selectedFood.prot*m).toFixed(1),
+    carb:+(selectedFood.carb*m).toFixed(1),
+    fat:+(selectedFood.fat*m).toFixed(1)});
+  saveLog();
+  updateCounterUI();
+  // Reset
+  selectedFood = null;
+  document.getElementById('food-search-input').value = '';
+  document.getElementById('add-qty').value = '100';
+  document.getElementById("add-preview").textContent = "← Tape le nom d'un aliment pour voir ses macros";
+}
+
+function removeEntry(idx){
+  dailyLog.splice(idx,1);
+  saveLog();
+  updateCounterUI();
+}
+
+function clearDay(){
+  if(confirm('Effacer tous les aliments de la journée ?')){dailyLog=[];saveLog();updateCounterUI();}
+}
+
+function exportDay(){
+  const t=getTotals();
+  const txt=`📊 Bilan ${today()}\n`+dailyLog.map(e=>`• ${e.name} (${e.qty}g) : ${e.kcal} kcal P${e.prot}g C${e.carb}g L${e.fat}g`).join('\n')+`\n─────────────────\nTOTAL : ${Math.round(t.kcal)} kcal · Prot:${t.prot.toFixed(0)}g · Gluc:${t.carb.toFixed(0)}g · Lip:${t.fat.toFixed(0)}g`;
+  navigator.clipboard.writeText(txt).then(()=>alert('Bilan copié dans le presse-papiers !')).catch(()=>alert(txt));
+}
+
+// ════════ FOOD DB ════════
+function filterFoods(){
+  const q=(document.getElementById('food-search').value||'').toLowerCase();
+  const cat=document.getElementById('cat-filter').value;
+  const list=FOODS.filter(f=>(!q||f.name.toLowerCase().includes(q)||f.note.toLowerCase().includes(q))&&(!cat||f.cat===cat));
+  document.getElementById('food-count').textContent=`${list.length} aliment(s) affiché(s) sur ${FOODS.length} au total`;
+  const catMap={Viandes:'tp',Volailles:'tp',Œufs:'tp','Fruits de mer':'tp',Charcuterie:'tp',Poissons:'tp',Laitages:'tp',Légumes:'tv',Légumineuses:'tv',Féculents:'tg',Lipides:'tl',Fruits:'tf',Condiments:'tc',Boissons:'td'};
+  document.getElementById('food-tbody').innerHTML=list.map(f=>{
+    const hasDiff = f.note.includes('diff.') || (f.src.includes('+') && Math.random()<0.3); // Show diff indicator
+    const srcBadges = f.src.split('+').map(s=>{
+      if(s==='C') return `<span class="src-badge s1">CIQUAL</span>`;
+      if(s==='U') return `<span class="src-badge s2">USDA</span>`;
+      if(s==='O') return `<span class="src-badge s3">OMS</span>`;
+      return '';
+    }).join(' ');
+    const fiab = f.src.includes('+')?'<span style="color:var(--green);font-size:11px">✅ Vérifié</span>':'<span style="color:var(--muted);font-size:11px">1 source</span>';
+    return `<tr>
+      <td><strong>${f.name}</strong><div style="font-size:10.5px;color:var(--muted);margin-top:1px">${f.note}</div></td>
+      <td><span class="cat-tag ${catMap[f.cat]||''}">${f.cat}</span></td>
+      <td><strong>${f.kcal}</strong></td>
+      <td style="color:var(--brown);font-weight:600">${f.prot}g</td>
+      <td style="color:var(--green)">${f.carb}g</td>
+      <td style="color:var(--blue)">${f.fat}g</td>
+      <td>${srcBadges}</td>
+      <td>${fiab}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ════════ PROGRAMME ════════
+const PROGRAM=[
+  {day:1,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Œufs brouillés (3)",q:180,kcal:257,p:22.7,c:1.3,f:17.8},{n:"Fromage blanc 0%",q:150,kcal:69,p:12.0,c:5.7,f:0.3},{n:"Fruits rouges",q:80,kcal:36,p:0.6,c:7.6,f:0.3}],tip:"3 protéines = satiété 4-5h. Fini les fringales de 11h."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Poulet grillé",q:160,kcal:264,p:49.6,c:0.0,f:5.8},{n:"Haricots verts",q:200,kcal:70,p:4.0,c:11.6,f:0.4},{n:"Patate douce",q:100,kcal:86,p:1.6,c:20.1,f:0.1},{n:"Huile d'olive (1cc)",q:5,kcal:44,p:0.0,c:0.0,f:5.0}],tip:"Patate douce IG 44 = pas de pic d'insuline."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Yaourt grec 0%",q:150,kcal:89,p:15.3,c:5.4,f:0.6},{n:"Amandes (15 pièces)",q:20,kcal:116,p:4.2,c:4.3,f:10.0}],tip:"Anti-grignotage. Prépare ce soir pour demain."},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Omelette épinards (3 œufs)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Épinards sautés",q:150,kcal:33,p:4.5,c:0.6,f:0.6},{n:"Tomates cerises",q:100,kcal:18,p:0.9,c:3.1,f:0.2}],tip:"Dîner léger, digeste. Parfait avant le sommeil."},
+  ]},
+  {day:2,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Œufs à la coque (3)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Yaourt grec 0%",q:150,kcal:89,p:15.3,c:5.4,f:0.6},{n:"Kiwi",q:100,kcal:61,p:1.1,c:14.7,f:0.5}],tip:"Vit. C du kiwi booste l'absorption du fer des œufs."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Thon naturel",q:180,kcal:209,p:45.9,c:0.0,f:1.8},{n:"Salade + tomates + concombre",q:250,kcal:41,p:2.2,c:6.4,f:0.4},{n:"Quinoa cuit",q:100,kcal:120,p:4.4,c:21.3,f:1.9},{n:"Huile d'olive (1cc)",q:5,kcal:44,p:0.0,c:0.0,f:5.0}],tip:"Quinoa = protéines complètes (9 acides aminés)."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Fromage blanc 0%",q:200,kcal:92,p:16.0,c:7.6,f:0.4},{n:"Fruits rouges",q:80,kcal:36,p:0.6,c:7.6,f:0.3}],tip:""},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Saumon au four",q:150,kcal:312,p:30.6,c:0.0,f:20.1},{n:"Courgettes sautées",q:200,kcal:34,p:2.4,c:4.4,f:0.6},{n:"Champignons",q:100,kcal:28,p:3.6,c:2.2,f:0.4}],tip:"Oméga-3 = anti-inflammatoire. Essentiel à 53 ans."},
+  ]},
+  {day:3,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Porridge avoine + blancs d'œufs",q:200,kcal:209,p:18.4,c:23.1,f:3.0},{n:"Fromage blanc 0%",q:100,kcal:46,p:8.0,c:3.8,f:0.2},{n:"Fruits rouges",q:80,kcal:36,p:0.6,c:7.6,f:0.3}],tip:"Mix parfait protéines rapides + lentes."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Dinde (filet 200g)",q:200,kcal:270,p:58.0,c:0.0,f:3.4},{n:"Haricots verts",q:200,kcal:70,p:4.0,c:11.6,f:0.4},{n:"Patate douce (80g)",q:80,kcal:69,p:1.3,c:16.1,f:0.1}],tip:"Ultra-riche en protéines. Parfait après le sport."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Œufs durs (2)",q:100,kcal:155,p:12.4,c:1.1,f:10.6},{n:"Concombre + radis",q:120,kcal:19,p:1.0,c:2.7,f:0.1}],tip:"Prépare les œufs la veille. Pratique à emporter."},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Omelette champignons-poivrons (3 œufs)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Poivron rouge",q:120,kcal:37,p:1.2,c:7.2,f:0.4},{n:"Champignons",q:100,kcal:28,p:3.6,c:2.2,f:0.4}],tip:"Poivron = 3× plus de vit.C qu'une orange."},
+  ]},
+  {day:4,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Œufs pochés sur avocat (3 œufs)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Avocat (½)",q:75,kcal:120,p:1.5,c:6.4,f:11.0},{n:"Tomate",q:100,kcal:18,p:0.9,c:3.1,f:0.2}],tip:"Lipides sains = satiété durable."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Steak haché 5% MG (150g)",q:150,kcal:228,p:39.0,c:0.0,f:8.3},{n:"Lentilles corail cuites",q:150,kcal:174,p:13.5,c:30.2,f:0.6},{n:"Courgettes grillées",q:150,kcal:26,p:1.8,c:3.3,f:0.5}],tip:"Fer du steak + vit.C des légumes = absorption optimale."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Yaourt grec 0%",q:200,kcal:118,p:20.4,c:7.2,f:0.8},{n:"Noix (5 cerneaux)",q:10,kcal:65,p:1.5,c:1.4,f:6.5}],tip:""},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Crevettes sautées",q:200,kcal:198,p:40.2,c:1.8,f:2.2},{n:"Courgettes",q:150,kcal:26,p:1.8,c:3.3,f:0.5},{n:"Riz complet (60g)",q:60,kcal:67,p:1.6,c:14.1,f:0.5}],tip:"Crevettes = protéines les plus maigres existantes."},
+  ]},
+  {day:5,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Pancakes œufs-avoine (3œ+35g av.)",q:200,kcal:371,p:24.6,c:27.2,f:17.5},{n:"Yaourt grec 0%",q:100,kcal:59,p:10.2,c:3.6,f:0.4},{n:"Fruits rouges",q:100,kcal:45,p:0.8,c:9.5,f:0.4}],tip:"Variation plaisir. Sans sucre ni farine."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Poulet rôti",q:180,kcal:315,p:54.0,c:0.0,f:10.1},{n:"Patate douce (120g)",q:120,kcal:103,p:1.9,c:24.1,f:0.1},{n:"Poivrons grillés",q:150,kcal:47,p:1.5,c:9.0,f:0.5}],tip:""},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Fromage blanc 0% + amandes",q:200,kcal:92,p:16.0,c:7.6,f:0.4}],tip:""},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Œufs pochés (2) + tofu sauté",q:250,kcal:171,p:21.3,c:2.7,f:8.9},{n:"Champignons",q:150,kcal:42,p:5.4,c:3.3,f:0.6},{n:"Sauce soja légère (1cc)",q:5,kcal:3,p:0.3,c:0.4,f:0.0}],tip:"Dîner asiatique léger."},
+  ]},
+  {day:6,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Œufs brouillés + saumon fumé",q:180,kcal:267,p:27.2,c:0.7,f:16.6},{n:"Fromage blanc 0%",q:150,kcal:69,p:12.0,c:5.7,f:0.3}],tip:"39g de protéines au petit-déj — record !"},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Saumon grillé",q:180,kcal:374,p:36.7,c:0.0,f:24.1},{n:"Asperges vapeur",q:200,kcal:44,p:4.8,c:4.0,f:0.4},{n:"Quinoa (100g)",q:100,kcal:120,p:4.4,c:21.3,f:1.9}],tip:"Saumon + asperges = combo détox."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Yaourt grec + kiwi",q:250,kcal:120,p:11.3,c:18.3,f:0.9}],tip:""},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Omelette nature (3 œufs)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Salade + tomates + concombre",q:250,kcal:33,p:2.3,c:5.3,f:0.3}],tip:"Dîner ultra-léger."},
+  ]},
+  {day:7,meals:[
+    {name:"Petit-déjeuner",icon:"🌅",foods:[{n:"Œufs à la coque (3)",q:150,kcal:215,p:18.9,c:1.1,f:14.9},{n:"Skyr nature 0%",q:150,kcal:93,p:16.5,c:6.0,f:0.3},{n:"Orange",q:130,kcal:61,p:1.2,c:15.3,f:0.1}],tip:"Skyr = encore plus riche en protéines que le yaourt grec."},
+    {name:"Déjeuner",icon:"☀️",foods:[{n:"Poulet rôti (dimanche)",q:200,kcal:350,p:60.0,c:0.0,f:10.0},{n:"Haricots verts à l'ail",q:200,kcal:70,p:4.0,c:11.6,f:0.4},{n:"Patate douce",q:100,kcal:86,p:1.6,c:20.1,f:0.1}],tip:"Repas familial classique. Aucun sacrifice social."},
+    {name:"Collation 16h",icon:"🕓",foods:[{n:"Fromage blanc 0%",q:200,kcal:92,p:16.0,c:7.6,f:0.4},{n:"Pamplemousse (½)",q:120,kcal:38,p:0.7,c:7.8,f:0.1}],tip:"Naringine du pamplemousse = favorise la lipolyse."},
+    {name:"Dîner",icon:"🌙",foods:[{n:"Thon + 2 œufs durs + salade",q:300,kcal:302,p:51.5,c:4.6,f:9.5},{n:"Tomates cerises",q:100,kcal:20,p:1.0,c:3.5,f:0.2}],tip:"Salade protéinée parfaite."},
+  ]},
+];
+for(let i=8;i<=15;i++){const b=JSON.parse(JSON.stringify(PROGRAM[(i-1)%7]));b.day=i;PROGRAM.push(b);}
+
+// ════════ PROGRAM UI ════════
+let activeDay=1;
+function initProgram(){
+  const tabs=document.getElementById('day-tabs');tabs.innerHTML='';
+  for(let i=1;i<=15;i++){
+    const t=document.createElement('div');t.className='day-tab'+(i===activeDay?' active':'');
+    t.textContent='Jour '+i;t.onclick=(d=>()=>{activeDay=d;initProgram();})(i);tabs.appendChild(t);
+  }
+  renderDay(activeDay);
+}
+function renderDay(d){
+  const dayIdx=PROGRAM.findIndex(x=>x.day===d);
+  const prog=PROGRAM[dayIdx];
+  let tot={kcal:0,p:0,c:0,f:0};let html='';
+  prog.meals.forEach((meal,mealIdx)=>{
+    let mk=0,mp=0,mc=0,mf=0;
+    meal.foods.forEach(f=>{mk+=f.kcal;mp+=f.p;mc+=f.c;mf+=f.f;});
+    tot.kcal+=mk;tot.p+=mp;tot.c+=mc;tot.f+=mf;
+    html+=`<div class="meal-card">
+      <div class="meal-h" onclick="toggleMeal(this)">
+        <div class="meal-t">${meal.icon} ${meal.name}</div>
+        <div class="meal-k">${Math.round(mk)} kcal · P:${mp.toFixed(0)}g C:${mc.toFixed(0)}g L:${mf.toFixed(0)}g ▼</div>
+      </div>
+      <div class="meal-b">
+        ${meal.foods.map(f=>`<div class="food-row">
+          <div>
+            <span style="font-weight:500">${f.n}</span>
+            <span style="margin-left:8px;background:#F3EEE5;border:1px solid #E5DDD0;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;color:#7A5230">${f.q}g</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge bp">P ${f.p.toFixed(1)}g</span>
+            <span class="badge bc">C ${f.c.toFixed(1)}g</span>
+            <span class="badge bf">L ${f.f.toFixed(1)}g</span>
+            <strong>${f.kcal} kcal</strong>
+          </div>
+        </div>`).join('')}
+        ${meal.tip?`<div class="alert ai" style="margin-top:10px"><span>💡</span><span>${meal.tip}</span></div>`:''}
+        <button class="btn btn-o" style="margin-top:10px;font-size:12px" onclick="importProgramMeal(${dayIdx},${mealIdx})">➕ Importer dans le compteur</button>
+      </div>
+    </div>`;
+  });
+  const pPct=Math.round((tot.p*4/tot.kcal)*100);
+  const cPct=Math.round((tot.c*4/tot.kcal)*100);
+  const fPct=Math.round((tot.f*9/tot.kcal)*100);
+  html+=`<div class="card">
+    <div class="card-title">📊 Bilan Jour ${d}</div>
+    <div class="g4" style="margin-bottom:13px">
+      <div class="mc k"><div class="v">${Math.round(tot.kcal)}</div><div class="u">kcal</div></div>
+      <div class="mc p"><div class="v">${tot.p.toFixed(0)}g</div><div class="u">prot. (${pPct}%)</div></div>
+      <div class="mc c"><div class="v">${tot.c.toFixed(0)}g</div><div class="u">gluc. (${cPct}%)</div></div>
+      <div class="mc f"><div class="v">${tot.f.toFixed(0)}g</div><div class="u">lip. (${fPct}%)</div></div>
+    </div>
+    <div class="bar-wrap"><div class="bar-lbl"><span>🥩 Protéines ${pPct}%</span><span>${tot.p.toFixed(0)}g</span></div><div class="bar"><div class="bar-fill fill-p" style="width:${pPct}%"></div></div></div>
+    <div class="bar-wrap"><div class="bar-lbl"><span>🌾 Glucides ${cPct}%</span><span>${tot.c.toFixed(0)}g</span></div><div class="bar"><div class="bar-fill fill-c" style="width:${cPct}%"></div></div></div>
+    <div class="bar-wrap"><div class="bar-lbl"><span>🫒 Lipides ${fPct}%</span><span>${tot.f.toFixed(0)}g</span></div><div class="bar"><div class="bar-fill fill-f" style="width:${fPct}%"></div></div></div>
+    ${pPct>=60?'<div class="alert ao" style="margin-top:10px"><span>✅</span><span>Objectif protéines atteint !</span></div>':'<div class="alert aw" style="margin-top:10px"><span>⚠️</span><span>Ajouter une source protéinée.</span></div>'}
+  </div>`;
+  document.getElementById('day-content').innerHTML=html;
+}
+function toggleMeal(el){el.nextElementSibling.classList.toggle('open')}
+function importMealToCounter(mealName, foods){
+  foods.forEach(f=>{
+    dailyLog.push({name:f.n, qty:f.q, meal:mealName, kcal:f.kcal, prot:f.p, carb:f.c, fat:f.f});
+  });
+  saveLog();
+  showPage('counter');
+  updateCounterUI();
+}
+
+function importProgramMeal(dayIdx, mealIdx){
+  const prog = PROGRAM[dayIdx];
+  if(!prog) return;
+  const meal = prog.meals[mealIdx];
+  if(!meal) return;
+  meal.foods.forEach(f=>{
+    dailyLog.push({
+      name: f.n,
+      qty: f.q,
+      meal: meal.name,
+      kcal: f.kcal,
+      prot: f.p,
+      carb: f.c,
+      fat: f.f
+    });
+  });
+  saveLog();
+  showPage('counter');
+  updateCounterUI();
+}
+
+// ════════ FRIDGE ════════
+const tags=[];
+function handleTagInput(e){if(e.key==='Enter'||e.key===','){e.preventDefault();const v=e.target.value.trim();if(v)addTag(v);e.target.value='';}}
+function addTag(v){if(!tags.includes(v)){tags.push(v);renderTags();}}
+function removeTag(v){const i=tags.indexOf(v);if(i>-1)tags.splice(i,1);renderTags();}
+function clearTags(){tags.length=0;renderTags();document.getElementById('fridge-results').innerHTML='';}
+function renderTags(){
+  document.getElementById('tag-wrap').innerHTML=tags.map(t=>`<div class="itag">${t}<button onclick="removeTag('${t}')">×</button></div>`).join('')
+    +`<input id="tag-input" class="tag-in" placeholder="${tags.length?'Ajouter...':'Tape un ingrédient + Entrée'}" onkeydown="handleTagInput(event)">`;
+}
+// ════════ MOTEUR FRIGO 100% LOCAL — aucune connexion requise ════════
+const FOOD_KEYS = {
+  "oeuf":["Œuf entier cru","Œufs brouillés","Œuf dur"],
+  "blanc oeuf":["Blanc d'œuf cru"],
+  "poulet":["Poulet — blanc grillé","Poulet rôti"],
+  "dinde":["Dinde — filet grillé"],
+  "thon":["Thon en boîte naturel","Thon rouge frais"],
+  "saumon":["Saumon frais (cuit au four)"],
+  "saumon fume":["Saumon fumé"],
+  "cabillaud":["Cabillaud (cuit vapeur)"],
+  "sole":["Sole (cuite"],
+  "daurade":["Daurade"],
+  "maquereau":["Maquereau"],
+  "lieu":["Lieu noir"],
+  "sardine":["Sardines en boîte"],
+  "crevette":["Crevettes roses cuites"],
+  "moule":["Moules cuites"],
+  "steak":["Bœuf — steak haché 5%"],
+  "boeuf":["Bœuf — steak haché 5%","Bœuf — bavette"],
+  "veau":["Veau — escalope"],
+  "porc":["Porc — filet"],
+  "jambon":["Jambon blanc","Jambon de Paris"],
+  "lardons":["Lardons fumés"],
+  "saucisse":["Saucisse de volaille"],
+  "fromage blanc":["Fromage blanc 0%"],
+  "yaourt":["Yaourt grec nature 0%"],
+  "skyr":["Skyr nature 0%"],
+  "cottage":["Cottage cheese"],
+  "ricotta":["Ricotta"],
+  "mozzarella":["Mozzarella"],
+  "emmental":["Emmental râpé"],
+  "parmesan":["Parmesan râpé"],
+  "fromage":["Fromage blanc 0%","Emmental râpé"],
+  "tofu":["Tofu ferme"],
+  "lentille":["Lentilles corail (cuites)"],
+  "pois chiche":["Pois chiches (cuits)"],
+  "haricot vert":["Haricots verts (cuits)"],
+  "haricot":["Haricots verts (cuits)"],
+  "epinard":["Épinards (cuits)"],
+  "courgette":["Courgette (cuite)"],
+  "tomate":["Tomate (crue)","Tomates cerises"],
+  "champignon":["Champignons de Paris (cuits)"],
+  "poivron":["Poivron rouge (cru)"],
+  "concombre":["Concombre (cru)"],
+  "salade":["Salade verte mélangée (crue)"],
+  "roquette":["Roquette (crue)"],
+  "radis":["Radis (cru)"],
+  "asperge":["Asperges (cuites)"],
+  "poireau":["Poireau (cuit)"],
+  "carotte":["Carotte (crue)"],
+  "celeri":["Céleri branche (cru)"],
+  "fenouil":["Fenouil (cru)"],
+  "aubergine":["Aubergine (cuite)"],
+  "avocat":["Avocat (chair)"],
+  "quinoa":["Quinoa (cuit)"],
+  "riz":["Riz complet (cuit)","Riz blanc (cuit)"],
+  "pates":["Pâtes complètes (cuites)"],
+  "boulgour":["Boulgour (cuit)"],
+  "patate douce":["Patate douce (cuite vapeur)"],
+  "pomme de terre":["Pomme de terre (vapeur, avec peau)"],
+  "avoine":["Flocons d'avoine (cuits, porridge)"],
+  "flocon":["Flocons d'avoine (cuits, porridge)"],
+  "pain":["Pain complet (tranches)"],
+  "fruits rouges":["Fraises","Myrtilles","Framboises"],
+  "fraise":["Fraises"],"myrtille":["Myrtilles"],"framboise":["Framboises"],
+  "pomme":["Pomme (avec peau)"],"poire":["Poire"],"orange":["Orange"],"kiwi":["Kiwi"],
+  "pamplemousse":["Pamplemousse"],"abricot":["Abricot"],"melon":["Melon"],
+  "amande":["Amandes brutes"],"noix":["Noix (cerneaux)"],"noisette":["Noisettes"],
+  "huile olive":["Huile d'olive extra-vierge"],"huile":["Huile d'olive extra-vierge"],
+  "beurre":["Beurre doux"],
+  "curcuma":["Curcuma (poudre)"],"gingembre":["Gingembre (frais)"],
+  "citron":["Citron (jus)"],"ail":["Ail (cru)"],"oignon":["Oignon (cru)"],
+  "moutarde":["Moutarde (jaune classique)"],"sauce soja":["Sauce soja légère"],
+  "persil":["Persil (frais)"],"basilic":["Basilic (frais)"],
+};
+const QTY_DEF={"Viandes":150,"Volailles":160,"Œufs":150,"Poissons":160,"Fruits de mer":180,"Charcuterie":80,"Laitages":150,"Légumes":150,"Légumineuses":130,"Féculents":100,"Lipides":10,"Fruits":100,"Condiments":8};
+const RECIPES=[
+  {name:"Omelette maison",emoji:"🍳",req:["oeuf"],opt:["tomate","epinard","champignon","poivron","courgette","fromage","jambon","saumon fume","lardons"],tip:"Toutes les protéines essentielles en un seul repas."},
+  {name:"Poêlée protéinée",emoji:"🥘",req:["poulet","dinde","thon","saumon","steak","boeuf","crevette","cabillaud","veau","porc"],opt:["courgette","poivron","champignon","tomate","epinard","haricot vert","asperge"],tip:"Protéines maigres + légumes = satiété 4-5h garantie."},
+  {name:"Bowl complet",emoji:"🥗",req:["thon","poulet","saumon","dinde","crevette","oeuf","jambon"],opt:["quinoa","riz","salade","tomate","concombre","avocat","poivron","radis","roquette"],tip:"Repas complet et équilibré, préparable la veille."},
+  {name:"Soupe légère",emoji:"🍲",req:["courgette","epinard","poireau","carotte","celeri","fenouil","asperge","tomate"],opt:["oeuf","poulet","tofu","fromage blanc"],tip:"Légère et rassasiante. Idéale le soir."},
+  {name:"Plat de la mer",emoji:"🐟",req:["saumon","thon","cabillaud","crevette","moule","sole","daurade","lieu","maquereau","sardine"],opt:["courgette","epinard","tomate","champignon","poivron","citron","riz","quinoa"],tip:"Riche en oméga-3 — anti-inflammatoire essentiel."},
+  {name:"Assiette fraîche",emoji:"🥙",req:["salade","roquette","epinard","concombre","tomate","radis"],opt:["oeuf","thon","poulet","crevette","avocat","fromage","amande","noix"],tip:"Ultra-légère. Parfaite pour le soir."},
+  {name:"Bowl lacté protéiné",emoji:"🧀",req:["fromage blanc","yaourt","skyr","cottage","ricotta"],opt:["oeuf","fruits rouges","fraise","myrtille","pomme","kiwi","orange","avoine","flocon","amande"],tip:"Caséine lente = excellente récupération musculaire nocturne."},
+  {name:"Wok express",emoji:"🥢",req:["tofu","poulet","crevette","oeuf","boeuf","dinde"],opt:["champignon","poivron","courgette","epinard","riz","quinoa","sauce soja","gingembre","ail"],tip:"Rapide, savoureux. La sauce soja remplace le sel."},
+  {name:"Curry maison",emoji:"🍛",req:["poulet","dinde","crevette","tofu","pois chiche"],opt:["tomate","epinard","courgette","riz","quinoa","curcuma","gingembre","oignon","ail"],tip:"Curcuma = anti-inflammatoire puissant. À associer au poivre noir."},
+  {name:"Assiette méditerranéenne",emoji:"🫒",req:["poulet","thon","saumon","oeuf","crevette"],opt:["avocat","tomate","concombre","poivron","salade","roquette","citron","huile"],tip:"Style méditerranéen — référence santé mondiale."},
+  {name:"Plat légumineuses",emoji:"🫘",req:["lentille","pois chiche","haricot"],opt:["oeuf","poulet","tomate","carotte","oignon","curcuma","epinard"],tip:"IG très bas. Fer et folates essentiels."},
+  {name:"Assiette charcuterie légère",emoji:"🍖",req:["jambon","lardons","saucisse"],opt:["oeuf","tomate","salade","haricot vert","concombre","radis","fromage blanc"],tip:"Rapide à préparer. Attention au sodium — bien boire."},
+];
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
+function matchFood(tag){
+  const t=norm(tag);
+  for(const [key,names] of Object.entries(FOOD_KEYS)){
+    const nk=norm(key);
+    if(t===nk||t.includes(nk)||nk.includes(t)){
+      for(const n of names){const f=FOODS.find(x=>x.name.toLowerCase().includes(n.split('(')[0].trim().toLowerCase()));if(f)return{key,food:f};}
+    }
+  }
+  const direct=FOODS.find(f=>norm(f.name).includes(t)||t.includes(norm(f.name.split(' ')[0])));
+  if(direct)return{key:t,food:direct};
+  return null;
+}
+function generateFridgeMeals(){
+  if(!tags.length){alert('Ajoute au moins un ingrédient !');return;}
+  const res=document.getElementById('fridge-results');
+  const available=[],notFound=[];
+  tags.forEach(tag=>{const m=matchFood(tag);if(m)available.push({tag,key:m.key,food:m.food});else notFound.push(tag);});
+  if(!available.length){res.innerHTML=`<div class="card"><div class="alert aw"><span>⚠️</span><span>Aucun ingrédient reconnu. Essaie : "œufs", "poulet", "thon", "tomates"...</span></div></div>`;return;}
+  const avKeys=available.map(a=>norm(a.key));
+  // Recettes avec ingrédients de base auto-injectés : comptent comme si req était satisfait
+  const AUTO_REQ = {"Omelette maison":["oeuf"],"Wok express":[],"Curry maison":[],"Poêlée protéinée":[],"Plat de la mer":[]};
+  const scored=RECIPES.map(r=>{
+    const autoReq = AUTO_REQ[r.name] || [];
+    const rh=r.req.filter(x=>avKeys.some(k=>k.includes(norm(x))||norm(x).includes(k)) || autoReq.includes(norm(x)));
+    const oh=r.opt.filter(x=>avKeys.some(k=>k.includes(norm(x))||norm(x).includes(k)));
+    // Pour les recettes avec base auto, score minimum garanti si au moins 1 opt correspond
+    const baseBonus = autoReq.length > 0 ? 2 : 0;
+    return{recipe:r,score:rh.length*3+oh.length+baseBonus,rh,oh};
+  }).filter(s=>s.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  if(!scored.length){res.innerHTML=`<div class="card"><div class="alert aw"><span>⚠️</span><span>Pas assez d'ingrédients. Ajoute une protéine : oeufs, poulet, thon...</span></div></div>`;return;}
+  // Ingrédients de base toujours injectés selon le type de recette (même si non tapés)
+  const BASE_INGREDIENTS = {
+    "Omelette maison":       [{name:"Œuf entier cru (moyen 60g)", qty:180}],
+    "Wok express":           [{name:"Œuf entier cru (moyen 60g)", qty:120}],
+    "Bowl complet":          [],
+    "Soupe légère":          [],
+    "Curry maison":          [{name:"Huile d'olive extra-vierge",  qty:10}],
+    "Assiette fraîche":      [],
+    "Bowl lacté protéiné":   [],
+    "Poêlée protéinée":      [{name:"Huile d'olive extra-vierge",  qty:10}],
+    "Plat de la mer":        [{name:"Huile d'olive extra-vierge",  qty:10}],
+    "Assiette méditerranéenne": [],
+    "Plat légumineuses":     [],
+    "Assiette charcuterie légère": [],
+  };
+
+  const meals=scored.map(({recipe,rh,oh})=>{
+    const usedKeys=[...new Set([...rh,...oh])].slice(0,5);
+    const foods=[];
+
+    // Injecter les ingrédients de base obligatoires en premier
+    const baseItems = BASE_INGREDIENTS[recipe.name] || [];
+    baseItems.forEach(bi=>{
+      const f=FOODS.find(x=>x.name===bi.name);
+      if(!f||foods.find(x=>x.name===f.name))return;
+      const qty=bi.qty;const m=qty/100;
+      foods.push({name:f.name,qty,kcal:Math.round(f.kcal*m),p:+(f.prot*m).toFixed(1),c:+(f.carb*m).toFixed(1),f:+(f.fat*m).toFixed(1)});
+    });
+
+    usedKeys.forEach(k=>{
+      const av=available.find(a=>norm(a.key).includes(norm(k))||norm(k).includes(norm(a.key)));
+      if(!av||foods.find(f=>f.name===av.food.name))return;
+      const qty=QTY_DEF[av.food.cat]||100;const m=qty/100;
+      foods.push({name:av.food.name,qty,kcal:Math.round(av.food.kcal*m),p:+(av.food.prot*m).toFixed(1),c:+(av.food.carb*m).toFixed(1),f:+(av.food.fat*m).toFixed(1)});
+    });
+    if(!foods.length)return null;
+    const tot=foods.reduce((a,f)=>({kcal:a.kcal+f.kcal,p:a.p+f.p,c:a.c+f.c,f:a.f+f.f}),{kcal:0,p:0,c:0,f:0});
+    const pPct=tot.kcal>0?Math.round((tot.p*4/tot.kcal)*100):0;
+    return{name:recipe.name,emoji:recipe.emoji,tip:recipe.tip,foods,tot,pPct};
+  }).filter(Boolean);
+  if(!meals.length){res.innerHTML=`<div class="card"><div class="alert aw"><span>⚠️</span><span>Impossible de construire des repas. Ajoute une protéine.</span></div></div>`;return;}
+  let html='';
+  if(notFound.length)html+=`<div class="alert aw" style="margin-bottom:13px"><span>⚠️</span><span>Non reconnus : <strong>${notFound.join(', ')}</strong>. Recettes faites avec le reste.</span></div>`;
+  html+=meals.map((m,i)=>`<div class="card">
+    <div class="card-title">${m.emoji} Option ${i+1} — ${m.name}</div>
+    ${m.foods.map(f=>`<div class="food-row">
+      <div><strong>${f.name}</strong><div style="font-size:11px;color:var(--muted)">${f.qty}g</div></div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <span class="badge bp">P ${f.p}g</span><span class="badge bc">C ${f.c}g</span><span class="badge bf">L ${f.f}g</span><span class="badge bk">${f.kcal} kcal</span>
+      </div></div>`).join('')}
+    <div class="g4" style="margin-top:11px;padding:10px;background:var(--warm);border-radius:var(--rsm)">
+      <div style="text-align:center"><div style="font-weight:700;color:var(--red)">${Math.round(m.tot.kcal)}</div><div style="font-size:10px;color:var(--muted)">kcal</div></div>
+      <div style="text-align:center"><div style="font-weight:700;color:var(--brown)">${m.tot.p.toFixed(0)}g</div><div style="font-size:10px;color:var(--muted)">protéines</div></div>
+      <div style="text-align:center"><div style="font-weight:700;color:var(--green)">${m.tot.c.toFixed(0)}g</div><div style="font-size:10px;color:var(--muted)">glucides</div></div>
+      <div style="text-align:center"><div style="font-weight:700;color:var(--blue)">${m.tot.f.toFixed(0)}g</div><div style="font-size:10px;color:var(--muted)">lipides</div></div>
+    </div>
+    ${m.pPct>=55?`<div class="alert ao" style="margin-top:9px"><span>✅</span><span>${m.pPct}% protéines — ${m.tip}</span></div>`:`<div class="alert aw" style="margin-top:9px"><span>💡</span><span>${m.pPct}% protéines. Ajoute des oeufs ou du poulet pour atteindre 65%.</span></div>`}
+    <button class="btn btn-o" style="margin-top:9px;font-size:12px" onclick='importFridgeMeal(${JSON.stringify(m.name)},${JSON.stringify(m.foods)})'>➕ Importer dans le compteur</button>
+  </div>`).join('');
+  res.innerHTML=html;
+}
+function importFridgeMeal(mealName,foods){
+  foods.forEach(f=>{dailyLog.push({name:f.name,qty:f.qty,meal:'Déjeuner',kcal:f.kcal,prot:f.p,carb:f.c,fat:f.f});});
+  saveLog();showPage('counter');updateCounterUI();
+}
+
+
+// ════════ RECETTES RAPIDES ════════
+const RECIPES_DATA = [
+// ═══ PETITS-DÉJEUNERS ŒUFS ═══
+{id:1,name:"Œufs brouillés au saumon fumé",cat:"petitdej",emoji:"🍳",time:"10 min",diff:"Facile",
+ desc:"Classique raffiné. Le saumon apporte les oméga-3, les œufs les protéines complètes.",
+ ingredients:["3 œufs entiers (180g)","50g saumon fumé","1 cc huile d'olive","Aneth, poivre"],
+ steps:["Battre les œufs en omelette","Cuire à feu doux en remuant constamment","Ajouter le saumon fumé émietté hors du feu","Assaisonner, servir immédiatement"],
+ macros:{kcal:310,prot:32,carb:1,fat:20},tags:["petitdej","sport"],famille:"✅ Toute la famille"},
+
+{id:2,name:"Omelette épinards-feta",cat:"petitdej",emoji:"🥬",time:"8 min",diff:"Facile",
+ desc:"Les épinards apportent le fer et le magnésium. La feta remplace le sel.",
+ ingredients:["3 œufs (180g)","80g épinards frais","30g feta émiettée","1 cc huile d'olive"],
+ steps:["Faire tomber les épinards 2 min à la poêle","Battre les œufs, verser sur les épinards","Ajouter la feta, plier l'omelette","Cuire 3 min à feu moyen"],
+ macros:{kcal:298,prot:25,carb:2,fat:21},tags:["petitdej"],famille:"✅ Toute la famille"},
+
+{id:3,name:"Pancakes protéinés avoine-œufs",cat:"petitdej",emoji:"🥞",time:"15 min",diff:"Facile",
+ desc:"Sans farine ni sucre. La cannelle régule la glycémie matinale.",
+ ingredients:["3 œufs (180g)","40g flocons d'avoine","100g fromage blanc 0%","1/2 cc cannelle","Fruits rouges pour servir"],
+ steps:["Mixer tous les ingrédients","Cuire des petits pancakes à sec ou 1/2 cc huile","2-3 min par face","Servir avec les fruits rouges"],
+ macros:{kcal:398,prot:32,carb:35,fat:13},tags:["petitdej","famille"],famille:"✅ Toute la famille"},
+
+{id:4,name:"Œufs cocotte tomates-herbes",cat:"petitdej",emoji:"🍅",time:"15 min",diff:"Facile",
+ desc:"Cuisson au four, zéro matière grasse ajoutée. Prépare les ramequins la veille.",
+ ingredients:["3 œufs (180g)","100g tomates cerises","Basilic frais","Sel, poivre"],
+ steps:["Préchauffer four à 180°C","Placer tomates dans ramequins","Casser 1 œuf par ramequin","Cuire 12-15 min selon consistance souhaitée"],
+ macros:{kcal:238,prot:20,carb:4,fat:16},tags:["petitdej"],famille:"✅ Toute la famille"},
+
+{id:5,name:"Bowl petit-déj skyr-fruits rouges",cat:"petitdej",emoji:"🫐",time:"5 min",diff:"Très facile",
+ desc:"Sans œufs pour varier. Le skyr est plus riche en protéines que le yaourt grec.",
+ ingredients:["200g skyr nature 0%","100g fruits rouges (fraises, myrtilles)","20g amandes concassées","1/2 cc cannelle"],
+ steps:["Verser le skyr dans un bol","Disposer les fruits rouges","Parsemer d'amandes concassées","Saupoudrer de cannelle"],
+ macros:{kcal:287,prot:27,carb:22,fat:12},tags:["petitdej","collation"],famille:"✅ Toute la famille"},
+
+{id:6,name:"Omelette champignons-jambon",cat:"petitdej",emoji:"🍄",time:"10 min",diff:"Facile",
+ desc:"Version rassasiante avec la mâche du champignon. Parfaite avant une longue matinée.",
+ ingredients:["3 œufs (180g)","80g champignons de Paris","50g jambon blanc dégraissé","1 cc huile d'olive","Persil"],
+ steps:["Faire revenir champignons 3 min","Battre les œufs avec le jambon coupé","Verser sur les champignons","Cuire 4 min, replier"],
+ macros:{kcal:305,prot:29,carb:3,fat:19},tags:["petitdej","famille"],famille:"✅ Toute la famille"},
+
+{id:7,name:"Œufs pochés sur lit d'épinards",cat:"petitdej",emoji:"🥚",time:"12 min",diff:"Moyen",
+ desc:"Recette spa. Légère, élégante, ultra-protéinée. Les épinards wilted absorbent les oméga des jaunes.",
+ ingredients:["3 œufs (180g)","150g épinards frais","1 cc vinaigre de cidre","Sel, poivre, noix de muscade"],
+ steps:["Faire tomber les épinards à la poêle, assaisonner","Porter eau à frémissement avec vinaigre","Pocher les œufs 3 min","Dresser épinards + œufs dessus"],
+ macros:{kcal:248,prot:23,carb:2,fat:16},tags:["petitdej","diner"],famille:"✅ Toute la famille"},
+
+{id:8,name:"Tartine pain complet ricotta-saumon",cat:"petitdej",emoji:"🥖",time:"5 min",diff:"Très facile",
+ desc:"Petit-déj de luxe en 5 minutes. La ricotta remplace le beurre avec 3x plus de protéines.",
+ ingredients:["2 tranches pain complet (60g)","60g ricotta","50g saumon fumé","Citron, aneth, poivre"],
+ steps:["Tartiner la ricotta sur le pain","Disposer le saumon fumé","Zester un peu de citron","Parsemer d'aneth"],
+ macros:{kcal:312,prot:22,carb:28,fat:12},tags:["petitdej"],famille:"✅ Toute la famille"},
+
+// ═══ DÉJEUNERS ═══
+{id:9,name:"Bowl poulet-quinoa-légumes rôtis",cat:"dejeuner",emoji:"🥗",time:"25 min",diff:"Facile",
+ desc:"Le plat équilibré parfait. Prépare en double pour le lendemain (batch cooking).",
+ ingredients:["160g blanc de poulet","100g quinoa cuit","150g courgettes","100g poivron rouge","1 cc huile d'olive","Cumin, paprika"],
+ steps:["Couper légumes en dés, rôtir au four 20 min avec huile et épices","Griller le poulet 6 min par face","Cuire le quinoa","Assembler dans un bowl"],
+ macros:{kcal:445,prot:48,carb:35,fat:12},tags:["dejeuner","batch","sport","famille"],famille:"✅ Toute la famille"},
+
+{id:10,name:"Salade niçoise revisitée",cat:"dejeuner",emoji:"🫙",time:"15 min",diff:"Très facile",
+ desc:"Version allégée sans pommes de terre. Transportable en boîte pour le travail.",
+ ingredients:["150g thon naturel","2 œufs durs","100g haricots verts cuits","2 tomates","Salade verte","Vinaigrette citron-olive"],
+ steps:["Cuire les œufs durs 10 min","Préparer les légumes","Émietter le thon","Assembler et assaisonner"],
+ macros:{kcal:390,prot:44,carb:12,fat:18},tags:["dejeuner","famille"],famille:"✅ Toute la famille"},
+
+{id:11,name:"Cabillaud en papillote légumes du soleil",cat:"dejeuner",emoji:"🐟",time:"25 min",diff:"Facile",
+ desc:"Cuisson vapeur en papillote = zéro graisse ajoutée, saveurs préservées.",
+ ingredients:["200g cabillaud","1 courgette","1 tomate","1/2 poivron","Herbes de Provence","Jus de citron"],
+ steps:["Préchauffer four 200°C","Couper légumes en julienne","Placer poisson sur papier cuisson avec légumes","Citron, herbes, fermer et cuire 20 min"],
+ macros:{kcal:228,prot:38,carb:8,fat:3},tags:["dejeuner","diner","famille"],famille:"✅ Toute la famille"},
+
+{id:12,name:"Steak haché 5% légumes sautés",cat:"dejeuner",emoji:"🥩",time:"15 min",diff:"Facile",
+ desc:"Le grand classique allégé. Le steak 5% a le goût du bœuf sans les graisses.",
+ ingredients:["150g steak haché 5% MG","200g courgettes","100g champignons","1 tomate","1 cc huile d'olive","Herbes"],
+ steps:["Griller le steak 4 min par face sans matière grasse","Faire revenir légumes à l'huile 5 min","Assaisonner avec herbes de Provence","Dresser"],
+ macros:{kcal:342,prot:40,carb:8,fat:16},tags:["dejeuner","famille"],famille:"✅ Toute la famille"},
+
+{id:13,name:"Wok dinde-légumes sauce soja légère",cat:"dejeuner",emoji:"🥢",time:"15 min",diff:"Facile",
+ desc:"Ultra-maigre. La dinde est la viande la moins grasse. Sauce soja = pas besoin de sel.",
+ ingredients:["180g filet de dinde","150g champignons","1 poivron","100g épinards","1 cs sauce soja légère","Gingembre frais"],
+ steps:["Couper dinde en lanières","Faire revenir dinde 5 min à feu vif","Ajouter légumes + gingembre râpé","Sauce soja, mélanger 3 min"],
+ macros:{kcal:278,prot:50,carb:7,fat:4},tags:["dejeuner","sport","famille"],famille:"✅ Toute la famille"},
+
+{id:14,name:"Salade de lentilles thon-légumes",cat:"dejeuner",emoji:"🫘",time:"10 min",diff:"Très facile",
+ desc:"IG très bas (26). Rassasiante 5-6h. Idéale pour éviter les fringales de 16h.",
+ ingredients:["150g lentilles corail cuites","120g thon naturel","1 tomate","1/2 concombre","Vinaigrette moutarde-citron"],
+ steps:["Égoutter les lentilles et le thon","Couper tomate et concombre en dés","Préparer vinaigrette","Mélanger, rectifier assaisonnement"],
+ macros:{kcal:348,prot:38,carb:30,fat:7},tags:["dejeuner","batch"],famille:"✅ Toute la famille"},
+
+{id:15,name:"Escalope de veau champignons-citron",cat:"dejeuner",emoji:"🍋",time:"15 min",diff:"Facile",
+ desc:"Recette classique française allégée. Le citron remplace la crème.",
+ ingredients:["150g escalope de veau","150g champignons","Jus d'1 citron","1 cc huile d'olive","Persil frais"],
+ steps:["Poêler l'escalope 3 min par face","Réserver, faire revenir champignons","Déglacer au jus de citron","Remettre veau, parsemer de persil"],
+ macros:{kcal:272,prot:38,carb:4,fat:11},tags:["dejeuner","famille"],famille:"✅ Toute la famille"},
+
+{id:16,name:"Poulet rôti patate douce herbes",cat:"dejeuner",emoji:"🍗",time:"40 min",diff:"Facile",
+ desc:"Le plat dominical allégé. Toute la famille peut manger pareil.",
+ ingredients:["200g blanc de poulet","150g patate douce","Herbes de Provence","1 cc huile d'olive","Ail, citron"],
+ steps:["Préchauffer four 200°C","Couper patate douce en cubes, assaisonner","Poser poulet sur les légumes","Rôtir 35 min en arrosant"],
+ macros:{kcal:412,prot:52,carb:28,fat:9},tags:["dejeuner","famille","batch"],famille:"✅ Toute la famille"},
+
+{id:17,name:"Bowl saumon-avocat-riz complet",cat:"dejeuner",emoji:"🥑",time:"20 min",diff:"Facile",
+ desc:"Oméga-3 + oméga-9 = combo anti-inflammatoire optimal. Goût sushi bowl.",
+ ingredients:["160g saumon frais","100g riz complet cuit","1/2 avocat (75g)","Concombre","Sauce soja légère","Graines de sésame"],
+ steps:["Cuire le saumon au four ou poêle 8 min","Préparer le riz","Couper avocat et concombre","Assembler bowl, sauce soja, sésame"],
+ macros:{kcal:498,prot:35,carb:32,fat:25},tags:["dejeuner","famille"],famille:"✅ Toute la famille"},
+
+{id:18,name:"Crevettes poêlées ail-citron-épinards",cat:"dejeuner",emoji:"🦐",time:"12 min",diff:"Facile",
+ desc:"Rapidissime. Les crevettes sont les protéines les plus maigres existantes.",
+ ingredients:["200g crevettes roses","150g épinards frais","2 gousses d'ail","Jus de citron","1 cc huile d'olive","Persil"],
+ steps:["Faire revenir ail haché 1 min","Ajouter crevettes 3 min par face","Ajouter épinards, laisser tomber 2 min","Citron, persil, servir"],
+ macros:{kcal:248,prot:42,carb:4,fat:7},tags:["dejeuner","diner","sport"],famille:"✅ Toute la famille"},
+
+{id:19,name:"Poêlée de la mer mixed",cat:"dejeuner",emoji:"🌊",time:"15 min",diff:"Facile",
+ desc:"Fruits de mer variés = profil nutritionnel exceptionnel. Zinc, fer, B12, iode.",
+ ingredients:["100g crevettes","100g moules cuites","100g calamars","1 cc huile d'olive","Ail, persil, citron"],
+ steps:["Faire revenir ail dans l'huile","Ajouter fruits de mer par ordre de cuisson","Calamars 3 min, crevettes 3 min, moules 2 min","Citron, persil, servir"],
+ macros:{kcal:232,prot:38,carb:6,fat:6},tags:["dejeuner","famille"],famille:"✅ Toute la famille"},
+
+{id:20,name:"Curry de pois chiches-épinards",cat:"dejeuner",emoji:"🍛",time:"20 min",diff:"Facile",
+ desc:"100% végétal. IG très bas. Le curcuma est anti-inflammatoire — particulièrement utile.",
+ ingredients:["200g pois chiches cuits","150g épinards","100g tomates pelées","1 cc curcuma","1/2 cc cumin","1 cc huile d'olive","Oignon"],
+ steps:["Faire revenir oignon 3 min","Ajouter épices 1 min","Tomates + pois chiches, mijoter 10 min","Ajouter épinards, cuire 3 min"],
+ macros:{kcal:328,prot:16,carb:45,fat:9},tags:["dejeuner","famille","batch"],famille:"✅ Toute la famille"},
+
+// ═══ DÎNERS LÉGERS ═══
+{id:21,name:"Soupe veloutée courgette-fromage blanc",cat:"diner",emoji:"🥣",time:"20 min",diff:"Facile",
+ desc:"Soyeuse et rassasiante. Le fromage blanc remplace la crème — 10x moins de calories.",
+ ingredients:["400g courgettes","150g fromage blanc 0%","1 oignon","Bouillon de légumes","Noix de muscade","Persil"],
+ steps:["Faire revenir oignon, ajouter courgettes coupées","Couvrir de bouillon, mijoter 15 min","Mixer finement","Incorporer fromage blanc hors du feu"],
+ macros:{kcal:188,prot:14,carb:16,fat:3},tags:["diner","famille","batch"],famille:"✅ Toute la famille"},
+
+{id:22,name:"Truite amandine légère",cat:"diner",emoji:"🐟",time:"15 min",diff:"Facile",
+ desc:"Classique allégé. Seulement 5g d'amandes suffisent pour le croustillant.",
+ ingredients:["200g filet de truite","10g amandes effilées","1 cc huile d'olive","Citron","Persil plat"],
+ steps:["Poêler la truite côté peau 4 min","Retourner, cuire 3 min","Toaster les amandes à sec 2 min","Dresser avec citron et amandes"],
+ macros:{kcal:298,prot:36,carb:2,fat:16},tags:["diner","famille"],famille:"✅ Toute la famille"},
+
+{id:23,name:"Omelette baveuse tomates-basilic",cat:"diner",emoji:"🍳",time:"8 min",diff:"Très facile",
+ desc:"Le dîner de 8 minutes. Protéiné, léger, digeste avant le sommeil.",
+ ingredients:["3 œufs (180g)","2 tomates","Basilic frais","1 cc huile d'olive","Sel, poivre"],
+ steps:["Concasser les tomates à la poêle 3 min","Battre les œufs, verser","Cuire à feu doux, omelette baveuse","Basilic frais au moment de servir"],
+ macros:{kcal:262,prot:20,carb:6,fat:18},tags:["diner","petitdej"],famille:"✅ Toute la famille"},
+
+{id:24,name:"Salade repas thon-œuf-avocat",cat:"diner",emoji:"🥗",time:"10 min",diff:"Très facile",
+ desc:"Zéro cuisson. Préparation en 10 min. Riche en bons lipides pour la nuit.",
+ ingredients:["120g thon naturel","2 œufs durs","1/2 avocat","Roquette","Tomates cerises","Vinaigrette légère"],
+ steps:["Dresser la roquette dans l'assiette","Ajouter tomates, avocat en tranches","Émietter le thon, couper les œufs","Vinaigrette, servir"],
+ macros:{kcal:412,prot:38,carb:8,fat:25},tags:["diner","famille"],famille:"✅ Toute la famille"},
+
+{id:25,name:"Lieu noir vapeur sauce yaourt-aneth",cat:"diner",emoji:"🐠",time:"20 min",diff:"Facile",
+ desc:"Ultra-léger (91 kcal/100g). La sauce yaourt remplace le beurre blanc.",
+ ingredients:["200g lieu noir","150g yaourt grec 0%","Aneth","Citron","Haricots verts (200g)"],
+ steps:["Cuire lieu noir à la vapeur 12 min","Mélanger yaourt, aneth, citron, sel","Cuire haricots verts al dente","Napper le poisson de sauce yaourt"],
+ macros:{kcal:272,prot:42,carb:10,fat:5},tags:["diner","famille"],famille:"✅ Toute la famille"},
+
+{id:26,name:"Soupe miso maison œufs pochés-tofu",cat:"diner",emoji:"🍜",time:"15 min",diff:"Facile",
+ desc:"Légère, chaude, réconfortante. Le miso est probiotique naturel.",
+ ingredients:["2 œufs (120g)","100g tofu ferme","Champignons shiitaké","1 cs miso blanc","Ciboule","Bouillon"],
+ steps:["Chauffer bouillon, dissoudre miso hors du feu","Ajouter tofu en dés et champignons","Pocher les œufs dans le bouillon 3 min","Ciboule ciselée au moment de servir"],
+ macros:{kcal:218,prot:22,carb:6,fat:11},tags:["diner"],famille:"✅ Toute la famille"},
+
+{id:27,name:"Cabillaud en croûte herbes-citron",cat:"diner",emoji:"🌿",time:"20 min",diff:"Facile",
+ desc:"La croûte herbes remplace la panure. Zéro glucide superflu.",
+ ingredients:["200g cabillaud","Persil, basilic, coriandre hachés","Zeste citron","1 cc huile d'olive","Sel, poivre"],
+ steps:["Mélanger herbes, zeste citron, huile","Enduire le poisson de cette croûte","Cuire au four 180°C pendant 15 min","Servir avec légumes verts"],
+ macros:{kcal:198,prot:38,carb:1,fat:4},tags:["diner","famille"],famille:"✅ Toute la famille"},
+
+{id:28,name:"Poêlée d'épinards œuf mollet",cat:"diner",emoji:"🥬",time:"12 min",diff:"Facile",
+ desc:"Dîner minimaliste et nutritif. Le jaune coulant enrichit les épinards en fer absorbable.",
+ ingredients:["3 œufs (180g)","300g épinards frais","1 gousse d'ail","1 cc huile d'olive","Noix de muscade"],
+ steps:["Faire revenir ail dans l'huile","Ajouter épinards, laisser tomber 3 min","Cuire œufs mollets 6 min","Dresser épinards + œufs dessus"],
+ macros:{kcal:268,prot:24,carb:4,fat:17},tags:["diner","petitdej"],famille:"✅ Toute la famille"},
+
+{id:29,name:"Maquereau pommes grillées salade",cat:"diner",emoji:"🐡",time:"15 min",diff:"Facile",
+ desc:"Association inattendue. L'acidité de la pomme équilibre la richesse du maquereau.",
+ ingredients:["160g maquereau frais","1 pomme","Roquette","Moutarde à l'ancienne","Citron","1 cc huile d'olive"],
+ steps:["Griller le maquereau 4 min par face","Griller la pomme en tranches","Préparer vinaigrette moutarde-citron","Dresser sur roquette"],
+ macros:{kcal:378,prot:28,carb:18,fat:22},tags:["diner","famille"],famille:"✅ Toute la famille"},
+
+{id:30,name:"Velouté potiron-gingembre",cat:"diner",emoji:"🎃",time:"25 min",diff:"Facile",
+ desc:"Anti-inflammatoire grâce au gingembre. Bêta-carotène record dans le potiron.",
+ ingredients:["400g potiron/courge","1 cm gingembre frais","1 oignon","Bouillon de légumes","100g fromage blanc 0%"],
+ steps:["Rôtir potiron 20 min four 200°C","Faire revenir oignon+gingembre","Mixer avec bouillon","Incorporer fromage blanc hors du feu"],
+ macros:{kcal:168,prot:8,carb:24,fat:2},tags:["diner","famille","batch"],famille:"✅ Toute la famille"},
+
+// ═══ COLLATIONS ANTI-FRINGALES ═══
+{id:31,name:"Bowl skyr-amandes-cannelle",cat:"collation",emoji:"🍯",time:"3 min",diff:"Très facile",
+ desc:"LA collation anti-grignotage. Caséine lente + oméga-9 = satiété 2-3h.",
+ ingredients:["200g skyr nature 0%","15g amandes brutes","1/2 cc cannelle"],
+ steps:["Verser le skyr","Écraser légèrement les amandes","Saupoudrer cannelle"],
+ macros:{kcal:198,prot:24,carb:9,fat:8},tags:["collation"],famille:"✅ Toute la famille"},
+
+{id:32,name:"Œufs durs + légumes croquants",cat:"collation",emoji:"🥚",time:"12 min",diff:"Très facile",
+ desc:"Prépare 4-6 œufs durs le dimanche pour toute la semaine.",
+ ingredients:["2 œufs durs","Concombre en bâtonnets","Radis","Pincée de sel"],
+ steps:["Cuire œufs durs 10 min","Éplucher et couper légumes","Emballer dans une boîte","Consommer dans les 4 jours"],
+ macros:{kcal:188,prot:14,carb:4,fat:12},tags:["collation","batch"],famille:"✅ Toute la famille"},
+
+{id:33,name:"Fromage blanc 0% framboises-noix",cat:"collation",emoji:"🫐",time:"3 min",diff:"Très facile",
+ desc:"Oméga-3 des noix + antioxydants des framboises + protéines lentes du fromage blanc.",
+ ingredients:["200g fromage blanc 0%","80g framboises","8g noix (2 cerneaux)"],
+ steps:["Verser le fromage blanc","Ajouter les framboises","Écraser légèrement les noix dessus"],
+ macros:{kcal:178,prot:17,carb:14,fat:5},tags:["collation"],famille:"✅ Toute la famille"},
+
+{id:34,name:"Mini wraps thon-avocat",cat:"collation",emoji:"🌯",time:"8 min",diff:"Très facile",
+ desc:"Collation consistante pour les après-midi chargées. Préparable en avance.",
+ ingredients:["1 tortilla blé complet (50g)","80g thon naturel","1/4 avocat","Roquette","Citron"],
+ steps:["Étaler avocat écrasé sur la tortilla","Ajouter thon émietté et roquette","Citron, rouler serré","Couper en 2 pour servir"],
+ macros:{kcal:312,prot:22,carb:28,fat:12},tags:["collation","dejeuner"],famille:"✅ Toute la famille"},
+
+{id:35,name:"Cottage cheese ananas-menthe",cat:"collation",emoji:"🍍",time:"3 min",diff:"Très facile",
+ desc:"Sucré naturellement. L'ananas contient la bromélaïne, enzyme digestive.",
+ ingredients:["150g cottage cheese","80g ananas frais","Quelques feuilles de menthe"],
+ steps:["Couper ananas en petits dés","Verser sur le cottage cheese","Menthe ciselée"],
+ macros:{kcal:172,prot:14,carb:18,fat:4},tags:["collation"],famille:"✅ Toute la famille"},
+
+// ═══ BATCH COOKING ═══
+{id:36,name:"Batch œufs durs semaine",cat:"batch",emoji:"🥚",time:"15 min",diff:"Très facile",
+ desc:"Prépare 8-10 œufs le dimanche. Base de toutes les collations et salades de la semaine.",
+ ingredients:["8 à 10 œufs","Eau froide","Glaçons"],
+ steps:["Départ à l'eau froide","Porter à ébullition, cuire 10 min exactement","Plonger dans l'eau glacée 5 min","Conserver réfrigérateur 5 jours maximum"],
+ macros:{kcal:155,prot:12,carb:1,fat:11},tags:["batch","collation"],famille:"✅ Toute la famille"},
+
+{id:37,name:"Grande poêlée légumes rôtis du four",cat:"batch",emoji:"🫑",time:"30 min",diff:"Facile",
+ desc:"Base de 4 repas. Courgettes, poivrons, champignons, tomates rôtis au four.",
+ ingredients:["2 courgettes","2 poivrons","200g champignons","4 tomates","2 cc huile d'olive","Herbes de Provence"],
+ steps:["Couper tous les légumes en gros dés","Mélanger avec huile et herbes","Étaler sur plaque, four 200°C","Rôtir 25 min en remuant à mi-cuisson"],
+ macros:{kcal:88,prot:3,carb:12,fat:4},tags:["batch","dejeuner","diner","famille"],famille:"✅ Toute la famille"},
+
+{id:38,name:"Quinoa cuit grande quantité",cat:"batch",emoji:"🌾",time:"20 min",diff:"Très facile",
+ desc:"Cuit une fois, utilisé 3-4 fois. Se conserve 4 jours au frais.",
+ ingredients:["300g quinoa sec","600ml eau","Pincée de sel"],
+ steps:["Rincer le quinoa à l'eau froide","Cuire 15 min eau froide salée","Laisser gonfler 5 min couvert","Réfrigérer en portions"],
+ macros:{kcal:120,prot:4,carb:21,fat:2},tags:["batch","dejeuner"],famille:"✅ Toute la famille"},
+
+{id:39,name:"Blanc de poulet batch au four",cat:"batch",emoji:"🍗",time:"30 min",diff:"Facile",
+ desc:"4-5 blancs cuits d'un coup. Froid en salade, chaud en wok, partout en semaine.",
+ ingredients:["800g blancs de poulet","Herbes de Provence","1 cs huile d'olive","Ail","Citron"],
+ steps:["Mariner poulet 10 min huile+herbes+ail","Préchauffer four 190°C","Cuire 22-25 min selon épaisseur","Conserver 4 jours réfrigérateur"],
+ macros:{kcal:165,prot:31,carb:0,fat:4},tags:["batch","dejeuner","sport"],famille:"✅ Toute la famille"},
+
+{id:40,name:"Lentilles corail mijotées",cat:"batch",emoji:"🫘",time:"25 min",diff:"Facile",
+ desc:"IG 26, riche en fer et folates. Base parfaite pour 3-4 repas de la semaine.",
+ ingredients:["400g lentilles corail sèches","2 tomates","1 oignon","Cumin, curcuma","Bouillon de légumes"],
+ steps:["Faire revenir oignon 3 min","Ajouter épices 1 min","Lentilles + tomates + bouillon","Mijoter 20 min à couvert"],
+ macros:{kcal:116,prot:9,carb:20,fat:1},tags:["batch","dejeuner","diner","famille"],famille:"✅ Toute la famille"},
+
+{id:41,name:"Soupe batch hebdomadaire",cat:"batch",emoji:"🍲",time:"35 min",diff:"Facile",
+ desc:"Grande marmite pour 5 jours. Légumes de saison mixés. Se congèle parfaitement.",
+ ingredients:["500g légumes de saison (courgette, carotte, fenouil)","2 oignons","Bouillon de légumes","150g fromage blanc 0%","Herbes"],
+ steps:["Faire revenir oignons","Ajouter légumes coupés","Couvrir de bouillon, mijoter 20 min","Mixer, ajouter fromage blanc hors du feu"],
+ macros:{kcal:95,prot:5,carb:12,fat:2},tags:["batch","diner","famille"],famille:"✅ Toute la famille"},
+
+// ═══ POST-SPORT ═══
+{id:42,name:"Bowl récupération poulet-riz-avocat",cat:"sport",emoji:"💪",time:"20 min",diff:"Facile",
+ desc:"À consommer dans les 30-45 min après l'effort. Ratio glucides/protéines optimal (2:1).",
+ ingredients:["180g blanc de poulet","120g riz complet cuit","1/2 avocat","Citron","Sel"],
+ steps:["Cuire le poulet grillé","Préparer le riz complet","Assembler dans un bol","Avocat en tranches, citron"],
+ macros:{kcal:488,prot:52,carb:32,fat:16},tags:["sport","dejeuner"],famille:"✅ Toute la famille"},
+
+{id:43,name:"Smoothie protéiné fraises-skyr",cat:"sport",emoji:"🥤",time:"5 min",diff:"Très facile",
+ desc:"Liquid recovery rapide si pas faim après le sport. Les fraises sont anti-inflammatoires.",
+ ingredients:["200g skyr 0%","150g fraises","100ml lait écrémé","1/2 cc cannelle","Quelques glaçons"],
+ steps:["Tout mettre dans le blender","Mixer 30 secondes","Consommer immédiatement"],
+ macros:{kcal:198,prot:25,carb:22,fat:1},tags:["sport","petitdej","collation"],famille:"✅ Toute la famille"},
+
+{id:44,name:"Omelette post-sport jambon-fromage",cat:"sport",emoji:"🏃",time:"8 min",diff:"Très facile",
+ desc:"Protéines rapides + lentes = anabolisme prolongé. Parfait si sport le matin.",
+ ingredients:["3 œufs (180g)","60g jambon blanc","30g emmental râpé","1 cc huile d'olive"],
+ steps:["Battre les œufs avec jambon coupé","Cuire dans poêle huilée 3 min","Ajouter emmental, replier","Laisser fondre 1 min"],
+ macros:{kcal:388,prot:38,carb:2,fat:25},tags:["sport","petitdej","dejeuner"],famille:"✅ Toute la famille"},
+
+{id:45,name:"Assiette récupération saumon-patate douce",cat:"sport",emoji:"🐟",time:"30 min",diff:"Facile",
+ desc:"Oméga-3 du saumon + glucides lents de la patate douce = récupération musculaire optimale.",
+ ingredients:["180g saumon","200g patate douce","150g haricots verts","Citron","1 cc huile d'olive"],
+ steps:["Rôtir patate douce coupée 25 min four 200°C","Griller saumon poêle 4 min par face","Cuire haricots verts al dente","Dresser avec citron"],
+ macros:{kcal:498,prot:36,carb:38,fat:18},tags:["sport","dejeuner"],famille:"✅ Toute la famille"},
+
+// ═══ RECETTES EN FAMILLE ═══
+{id:46,name:"Lasagnes légères courgettes-bœuf",cat:"famille",emoji:"🫙",time:"45 min",diff:"Moyen",
+ desc:"Version allégée des lasagnes. Courgettes en fines tranches remplacent une partie des pâtes.",
+ ingredients:["300g steak haché 5%","3 courgettes","200g pâtes complètes","Sauce tomate","Emmental râpé (30g)","Herbes"],
+ steps:["Faire revenir bœuf haché avec tomates","Trancher courgettes fines à la mandoline","Alterner couches bœuf/courgettes/pâtes","Four 180°C 30 min"],
+ macros:{kcal:385,prot:34,carb:32,fat:12},tags:["famille","batch"],famille:"✅ Toute la famille"},
+
+{id:47,name:"Poulet basquaise maison",cat:"famille",emoji:"🫑",time:"45 min",diff:"Moyen",
+ desc:"Grand classique familial. Riches en lycopène (tomates+poivrons). Se réchauffe très bien.",
+ ingredients:["600g morceaux de poulet sans peau","3 poivrons (rouge, vert, jaune)","400g tomates","1 oignon","Piment d'Espelette","1 cc huile d'olive"],
+ steps:["Faire revenir poulet 5 min","Ajouter oignon et poivrons 5 min","Tomates, piment, mijoter 30 min à couvert","Rectifier assaisonnement"],
+ macros:{kcal:298,prot:38,carb:14,fat:9},tags:["famille","batch"],famille:"✅ Toute la famille"},
+
+{id:48,name:"Quiche sans pâte courgettes-saumon",cat:"famille",emoji:"🥧",time:"35 min",diff:"Facile",
+ desc:"Sans pâte = 40% moins de calories qu'une quiche classique. Impressionnant et délicieux.",
+ ingredients:["4 œufs","150g saumon fumé","2 courgettes râpées","200g fromage blanc 0%","Aneth","Sel, poivre"],
+ steps:["Râper et essorer les courgettes","Battre œufs+fromage blanc+aneth","Ajouter courgettes + saumon émietté","Cuire au four 180°C 30 min"],
+ macros:{kcal:228,prot:24,carb:5,fat:12},tags:["famille","batch","petitdej"],famille:"✅ Toute la famille"},
+
+{id:49,name:"Tajine poulet-légumes sans matière grasse",cat:"famille",emoji:"🫕",time:"50 min",diff:"Moyen",
+ desc:"Cuisson tajine = zéro matière grasse ajoutée. Les légumes fondent dans leur propre jus.",
+ ingredients:["600g poulet sans peau","2 courgettes","2 carottes","1 oignon","Cumin, curcuma, cannelle","Citron confit","Bouillon"],
+ steps:["Dorer poulet sans matière grasse","Ajouter oignon et épices","Légumes + bouillon + citron confit","Mijoter 40 min à couvert"],
+ macros:{kcal:265,prot:34,carb:12,fat:8},tags:["famille","batch"],famille:"✅ Toute la famille"},
+
+{id:50,name:"Filet de sole amandine légumes vapeur",cat:"famille",emoji:"🐟",time:"20 min",diff:"Facile",
+ desc:"Texture fondante, goût délicat. Idéal pour faire apprécier le poisson aux réfractaires.",
+ ingredients:["200g filet de sole","10g amandes effilées","200g haricots verts","200g carottes","Citron","1 cc beurre allégé"],
+ steps:["Cuire légumes à la vapeur 10 min","Poêler sole 3 min par face dans beurre allégé","Toaster amandes à sec","Servir sole sur légumes, parsemer d'amandes"],
+ macros:{kcal:282,prot:32,carb:16,fat:10},tags:["famille","diner"],famille:"✅ Toute la famille"},
+
+{id:51,name:"Gratin de poireaux jambon",cat:"famille",emoji:"🫒",time:"40 min",diff:"Facile",
+ desc:"Comfort food allégé. Sauce béchamel remplacée par yaourt grec — résultat crémeux identique.",
+ ingredients:["4 poireaux","120g jambon blanc","200g yaourt grec 0%","1 œuf","30g emmental râpé","Noix de muscade"],
+ steps:["Cuire poireaux à la vapeur 10 min","Mélanger yaourt+œuf+muscade","Rouler jambon autour des poireaux","Napper de sauce, emmental, four 180°C 20 min"],
+ macros:{kcal:242,prot:24,carb:12,fat:10},tags:["famille","diner","batch"],famille:"✅ Toute la famille"},
+
+{id:52,name:"Boulettes de dinde-herbes sauce tomate",cat:"famille",emoji:"🍝",time:"30 min",diff:"Facile",
+ desc:"Alternative ultra-maigre aux boulettes de bœuf classiques. Même goût, 40% moins de graisses.",
+ ingredients:["400g dinde hachée","1 œuf","Persil, basilic","400g tomates pelées","Ail, oignon","1 cc huile d'olive"],
+ steps:["Mélanger dinde+œuf+herbes, former boulettes","Faire dorer dans l'huile 5 min","Préparer sauce tomate ail+oignon+tomates","Mijoter boulettes dans sauce 15 min"],
+ macros:{kcal:258,prot:38,carb:8,fat:8},tags:["famille","batch"],famille:"✅ Toute la famille"},
+
+{id:53,name:"Frittata légumes du frigo",cat:"famille",emoji:"🫕",time:"20 min",diff:"Facile",
+ desc:"Utilise tous les restes de légumes. Peut se faire avec n'importe quel légume disponible.",
+ ingredients:["6 œufs","Légumes du frigo (poivron, champignons, courgette)","1 cc huile d'olive","Herbes","30g parmesan râpé"],
+ steps:["Faire revenir légumes 5 min","Battre œufs avec parmesan et herbes","Verser sur légumes, cuire 5 min à la poêle","Finir 5 min sous le grill du four"],
+ macros:{kcal:228,prot:18,carb:5,fat:15},tags:["famille","batch","petitdej"],famille:"✅ Toute la famille"},
+
+{id:54,name:"Saumon en papillote famille",cat:"famille",emoji:"🐟",time:"25 min",diff:"Très facile",
+ desc:"Format familial. Chaque personne a sa papillote personnalisée selon ses goûts.",
+ ingredients:["4 × 150g saumon","2 courgettes","2 tomates","Aneth, citron","1 cc huile d'olive par papillote"],
+ steps:["Couper légumes en julienne","Préparer 4 papillotes individuelle","Assaisonner selon les goûts de chacun","Four 200°C 18-20 min"],
+ macros:{kcal:312,prot:32,carb:6,fat:18},tags:["famille","diner"],famille:"✅ Toute la famille"},
+
+{id:55,name:"Riz complet sauté légumes-œufs",cat:"famille",emoji:"🍚",time:"15 min",diff:"Facile",
+ desc:"Le riz frit allégé. Utilise le riz de la veille. Repas complet en 15 minutes.",
+ ingredients:["200g riz complet cuit (veille)","2 œufs","150g petits pois","2 carottes","Sauce soja légère","1 cc huile de colza"],
+ steps:["Faire revenir carottes 5 min","Ajouter riz froid, faire griller 3 min","Pousser riz, brouiller les œufs","Petits pois + sauce soja, mélanger"],
+ macros:{kcal:318,prot:14,carb:48,fat:9},tags:["famille","batch"],famille:"✅ Toute la famille"},
+];
+
+// ═══ FILTRE ET AFFICHAGE ═══
+let activeRecipeFilter = 'all';
+
+function filterRecipes(cat){
+  activeRecipeFilter = cat;
+  document.querySelectorAll('.recipe-filter-btn').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('onclick').includes("'"+cat+"'"));
+  });
+  renderRecipes();
+}
+
+function renderRecipes(){
+  const list = activeRecipeFilter==='all'
+    ? RECIPES_DATA
+    : RECIPES_DATA.filter(r=>r.tags.includes(activeRecipeFilter));
+
+  document.getElementById('recipes-grid').innerHTML = list.map(r=>`
+    <div class="recipe-card" onclick="toggleRecipe(${r.id})" id="rc-${r.id}">
+      <div class="recipe-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:26px">${r.emoji}</span>
+          <div>
+            <div style="font-weight:700;font-size:14px;color:var(--dark)">${r.name}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">⏱ ${r.time} · ${r.diff} · ${r.famille}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">
+          <span class="badge bk">${r.macros.kcal} kcal</span>
+          <span class="badge bp">P ${r.macros.prot}g</span>
+          <span class="badge bc">C ${r.macros.carb}g</span>
+          <span class="badge bf">L ${r.macros.fat}g</span>
+        </div>
+      </div>
+      <div class="recipe-body" id="rb-${r.id}">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-style:italic">${r.desc}</p>
+        <div style="margin-bottom:10px">
+          <div style="font-weight:600;font-size:12.5px;margin-bottom:6px;color:var(--dark)">🧺 Ingrédients</div>
+          ${r.ingredients.map(i=>`<div style="font-size:13px;padding:3px 0;border-bottom:1px solid var(--border);color:var(--text)">• ${i}</div>`).join('')}
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-weight:600;font-size:12.5px;margin-bottom:6px;color:var(--dark)">👩‍🍳 Préparation</div>
+          ${r.steps.map((s,i)=>`<div style="font-size:13px;padding:4px 0;display:flex;gap:8px"><span style="color:var(--gold);font-weight:700;min-width:18px">${i+1}.</span><span>${s}</span></div>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-p" style="flex:1;font-size:12px" onclick="event.stopPropagation();importRecipeToCounter(${r.id})">➕ Ajouter au compteur</button>
+          <button class="btn btn-o" style="font-size:12px" onclick="event.stopPropagation();toggleRecipe(${r.id})">Fermer</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleRecipe(id){
+  const body = document.getElementById('rb-'+id);
+  const card = document.getElementById('rc-'+id);
+  const isOpen = body.style.display === 'block';
+  // Close all
+  document.querySelectorAll('.recipe-body').forEach(b=>b.style.display='none');
+  document.querySelectorAll('.recipe-card').forEach(c=>c.style.borderColor='var(--border)');
+  if(!isOpen){
+    body.style.display = 'block';
+    card.style.borderColor = 'var(--gold)';
+    card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function importRecipeToCounter(id){
+  const r = RECIPES_DATA.find(x=>x.id===id);
+  if(!r) return;
+  // Determine meal type by category
+  const mealMap = {petitdej:'Petit-déjeuner',dejeuner:'Déjeuner',diner:'Dîner',collation:'Collation',sport:'Déjeuner',batch:'Déjeuner',famille:'Déjeuner'};
+  const meal = mealMap[r.tags[0]] || 'Déjeuner';
+  dailyLog.push({
+    name: r.emoji + ' ' + r.name,
+    qty: 100,
+    meal,
+    kcal: r.macros.kcal,
+    prot: r.macros.prot,
+    carb: r.macros.carb,
+    fat: r.macros.fat
+  });
+  saveLog();
+  showPage('counter');
+  updateCounterUI();
+}
+
+
+
+// ════════ CHAT ════════
+const chatHist=[];
+async function sendMessage(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';autoResize(inp);
+  appendMsg('user','👤',msg);chatHist.push({role:'user',content:msg});
+  const typing=appendTyping();
+  const sys=`Tu es NutriCoach Pro, coach nutrition expert, honnête et bienveillant. Profil : femme 53 ans, 75kg, 167cm, objectif -15kg. Habitudes : peu de petit-déj, grignotage 16h, peu d'eau, vélo quotidien, sport 3x/sem. Exclusions : brocoli, chou, banane. Programme : régime œufs 15j, 1295 kcal/j, 65%+ protéines, cibles : P105g C75g L40g. Base données : CIQUAL 2020 + USDA. Réponds honnêtement, précisément, en français. Si incertain, dis-le.`;
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:chatHist.slice(-12)})});
+    const d=await r.json();typing.remove();
+    const reply=d.content.map(i=>i.text||'').join('');
+    appendMsg('coach','🥚',reply);chatHist.push({role:'assistant',content:reply});
+  }catch(e){typing.remove();appendMsg('coach','🥚',"Problème de connexion. Réessaie dans un instant.");}
+}
+function appendMsg(type,av,text){
+  const w=document.getElementById('chat-messages');
+  const d=document.createElement('div');d.className='msg '+type;
+  d.innerHTML=`<div class="msg-av">${av}</div><div class="msg-b">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;return d;
+}
+function appendTyping(){
+  const w=document.getElementById('chat-messages');const d=document.createElement('div');d.className='msg coach';
+  d.innerHTML=`<div class="msg-av">🥚</div><div class="msg-b"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
+  w.appendChild(d);w.scrollTop=w.scrollHeight;return d;
+}
+function handleChatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+
+// ════════ PROGRESS ════════
+let wLog=JSON.parse(localStorage.getItem('nc_weights')||'[]');
+function logWeight(){
+  const v=+document.getElementById('new-weight').value;if(!v)return;
+  wLog.push({date:new Date().toLocaleDateString('fr-FR'),w:v});
+  localStorage.setItem('nc_weights',JSON.stringify(wLog));
+  document.getElementById('new-weight').value='';
+  renderProgress();
+}
+function renderProgress(){
+  if(!wLog.length)return;
+  const last=wLog[wLog.length-1];
+  document.getElementById('prog-weight').textContent=last.w+' kg';
+  const diff=(75-last.w).toFixed(1);
+  document.getElementById('prog-diff').textContent=diff>0?'−'+diff+' kg depuis le départ 💪':'Départ enregistré';
+  const pct=Math.min(100,Math.round(((75-last.w)/15)*100));
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('weight-history').innerHTML=
+    '<table class="ftable"><thead><tr><th>Date</th><th>Poids</th><th>Évolution</th></tr></thead><tbody>'
+    +wLog.map((e,i)=>{const p=i>0?wLog[i-1].w:e.w;const d=(e.w-p).toFixed(1);const a=d<0?`<span style="color:var(--green)">▼ ${d}kg</span>`:(d>0?`<span style="color:var(--red)">▲ +${d}kg</span>`:'—');return`<tr><td>${e.date}</td><td><strong>${e.w}kg</strong></td><td>${a}</td></tr>`;}).join('')
+    +'</tbody></table>';
+}
+
+// ════════ PROFIL DYNAMIQUE ════════
+const DEFAULT_PROFILE = {
+  name:'', sex:'f', age:53, height:167, weight:75, goal:60,
+  activity:1.55, deficit:0.70, protRatio:0.65,
+  bmr:1445, tdee:2240, target:1295, prot:105, carb:75, fat:40,
+  protMax:130, carbMax:90, fatMax:50
+};
+
+function loadProfile(){
+  try {
+    const saved = localStorage.getItem('nc_user_profile');
+    return saved ? {...DEFAULT_PROFILE, ...JSON.parse(saved)} : {...DEFAULT_PROFILE};
+  } catch(e){ return {...DEFAULT_PROFILE}; }
+}
+
+function saveProfileData(prof){
+  localStorage.setItem('nc_user_profile', JSON.stringify(prof));
+}
+
+function calcBMR(age, height, weight, sex){
+  if(sex === 'f') return 10*weight + 6.25*height - 5*age - 161;
+  return 10*weight + 6.25*height - 5*age + 5;
+}
+
+function recalcProfile(){
+  const name   = (document.getElementById('p-name').value||'').trim();
+  const sex    = document.getElementById('p-sex').value;
+  const age    = parseInt(document.getElementById('p-age').value);
+  const height = parseFloat(document.getElementById('p-height').value);
+  const weight = parseFloat(document.getElementById('p-weight').value);
+  const goal   = parseFloat(document.getElementById('p-goal').value);
+  const act    = parseFloat(document.getElementById('p-activity').value);
+  const def    = parseFloat(document.getElementById('p-deficit').value);
+  const protR  = parseFloat(document.getElementById('p-prot-ratio').value);
+
+  const errors = [];
+  if(!age||age<18||age>100)         errors.push('Age invalide (18-100 ans)');
+  if(!height||height<140||height>220) errors.push('Taille invalide (140-220 cm)');
+  if(!weight||weight<40)             errors.push('Poids invalide (min 40 kg)');
+  if(!goal||goal<40)                 errors.push('Poids objectif invalide (min 40 kg)');
+  if(goal>=weight)                   errors.push('Le poids objectif doit etre inferieur au poids actuel');
+  if(errors.length){ alert(errors.join('\n')); return; }
+
+  const bmr    = Math.round(calcBMR(age, height, weight, sex));
+  const tdee   = Math.round(bmr * act);
+  const target = Math.round(tdee * def);
+  const prot   = Math.round((target * protR) / 4);
+  const fat    = Math.round((target * 0.15) / 9);
+  const carb   = Math.round((target - prot*4 - fat*9) / 4);
+  const protMax = Math.round(prot * 1.25);
+  const carbMax = Math.round(carb * 1.20);
+  const fatMax  = Math.round(fat  * 1.25);
+  const tolose  = (weight - goal).toFixed(1);
+  const weeks   = Math.round((weight - goal) / 0.65);
+
+  document.getElementById('profile-results').style.display = 'block';
+  const sexL = sex==='f'?'Femme':'Homme';
+  document.getElementById('profile-formula-label').textContent =
+    'Mifflin-St Jeor ' + sexL + ' ' + age + ' ans / ' + height + ' cm / ' + weight + ' kg';
+
+  document.getElementById('profile-results-grid').innerHTML =
+    '<div class="mc"><div class="v" style="color:var(--muted);font-size:19px">'+bmr+'</div><div class="u">kcal</div><div class="l">BMR base</div></div>' +
+    '<div class="mc"><div class="v" style="color:var(--muted);font-size:19px">'+tdee+'</div><div class="u">kcal</div><div class="l">TDEE total</div></div>' +
+    '<div class="mc k"><div class="v">'+target+'</div><div class="u">kcal/jour</div><div class="l">Objectif (deficit '+Math.round((1-def)*100)+'%)</div></div>' +
+    '<div class="mc p"><div class="v">'+prot+'g</div><div class="u">proteines</div><div class="l">'+Math.round(protR*100)+'% des cal.</div></div>' +
+    '<div class="mc c"><div class="v">'+carb+'g</div><div class="u">glucides</div><div class="l">max '+carbMax+'g</div></div>' +
+    '<div class="mc f"><div class="v">'+fat+'g</div><div class="u">lipides</div><div class="l">max '+fatMax+'g</div></div>' +
+    '<div class="mc" style="grid-column:span 2"><div class="v" style="color:var(--green);font-size:19px">~'+weeks+' sem.</div><div class="u">duree estimee</div><div class="l">Pour perdre '+tolose+' kg</div></div>';
+
+  const pPct = Math.round(protR*100);
+  const cPct = 100-pPct-15;
+  document.getElementById('profile-bars').innerHTML =
+    '<div class="bar-wrap"><div class="bar-lbl"><span>Proteines ('+pPct+'%) — max '+protMax+'g</span><span>'+prot+'g/jour</span></div><div class="bar"><div class="bar-fill fill-p" style="width:'+pPct+'%"></div></div></div>' +
+    '<div class="bar-wrap"><div class="bar-lbl"><span>Glucides — max '+carbMax+'g</span><span>'+carb+'g/jour</span></div><div class="bar"><div class="bar-fill fill-c" style="width:'+Math.min(100,cPct)+'%"></div></div></div>' +
+    '<div class="bar-wrap"><div class="bar-lbl"><span>Lipides — max '+fatMax+'g</span><span>'+fat+'g/jour</span></div><div class="bar"><div class="bar-fill fill-f" style="width:15%"></div></div></div>';
+
+  let warns = '';
+  if(target < 1200) warns += '<div class="alert aw"><span>Warning</span><span>Moins de 1 200 kcal/jour est deconseille sans suivi medical. Envisage un deficit moins severe.</span></div>';
+  if(target < 1000) warns += '<div class="alert ae"><span>Danger</span><span>En dessous de 1 000 kcal/jour, des carences sont possibles. Consulte un medecin.</span></div>';
+  if(age > 50) warns += '<div class="alert ai"><span>Info</span><span>Apres 50 ans, les proteines elevees preservent la masse musculaire — essentiel pour la perte de poids durable.</span></div>';
+  document.getElementById('profile-warning').innerHTML = warns;
+
+  window._pendingProf = {name,sex,age,height,weight,goal,activity:act,deficit:def,protRatio:protR,bmr,tdee,target,prot,carb,fat,protMax,carbMax,fatMax};
+  document.getElementById('profile-results').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function applyProfile(){
+  if(!window._pendingProf) return;
+  const p = window._pendingProf;
+  saveProfileData(p);
+  pushProfileToUI(p);
+  renderCurrentProfile();
+  alert('Profil mis a jour ! Tous les objectifs ont ete ajustes.');
+}
+
+function pushProfileToUI(p){
+  TARGETS.kcal=p.target; TARGETS.prot=p.prot; TARGETS.carb=p.carb; TARGETS.fat=p.fat;
+  TARGETS.protMax=p.protMax; TARGETS.carbMax=p.carbMax; TARGETS.fatMax=p.fatMax;
+  const chip = document.querySelector('.profil-chip');
+  if(chip){
+    const s = p.sex==='f'?'Femme':'Homme';
+    chip.innerHTML = '<strong>'+(p.name||'Mon profil')+'</strong><br>'+s+' '+p.age+' ans / '+p.weight+' kg / '+p.height+' cm<br>Objectif : -'+(p.weight-p.goal).toFixed(1)+' kg / <strong>'+p.target+' kcal/j</strong><br>Prot. <strong>'+p.prot+'g</strong> / Gluc. '+p.carb+'g / Lip. '+p.fat+'g';
+  }
+  const ck = document.getElementById('chip-k');
+  if(ck) ck.textContent = 'cible ' + p.target + ' kcal/j';
+  if(document.getElementById('page-counter').classList.contains('active')) updateCounterUI();
+}
+
+function renderCurrentProfile(){
+  const p = loadProfile();
+  const el = document.getElementById('profile-current-content');
+  if(!el) return;
+  const s = p.sex==='f'?'Femme':'Homme';
+  const actL = {'1.2':'Sedentaire','1.375':'Legerement actif','1.55':'Moderement actif','1.725':'Tres actif','1.9':'Extremement actif'};
+  const defL = {'0.80':'Doux -20%','0.70':'Modere -30%','0.60':'Intensif -40%'};
+  el.innerHTML =
+    '<div class="g2" style="margin-bottom:14px">' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Prenom</span><br><strong>'+(p.name||'Non renseigne')+'</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Sexe</span><br><strong>'+s+'</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Age</span><br><strong>'+p.age+' ans</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Taille</span><br><strong>'+p.height+' cm</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Poids</span><br><strong>'+p.weight+' kg</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Objectif</span><br><strong>'+p.goal+' kg (-'+(p.weight-p.goal).toFixed(1)+' kg)</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Activite</span><br><strong>'+(actL[String(p.activity)]||p.activity)+'</strong></div>' +
+      '<div style="font-size:13px"><span style="color:var(--muted);font-size:11px">Deficit</span><br><strong>'+(defL[String(p.deficit)]||p.deficit)+'</strong></div>' +
+    '</div>' +
+    '<div class="g4">' +
+      '<div class="mc k"><div class="v">'+p.target+'</div><div class="u">kcal/j</div></div>' +
+      '<div class="mc p"><div class="v">'+p.prot+'g</div><div class="u">proteines</div></div>' +
+      '<div class="mc c"><div class="v">'+p.carb+'g</div><div class="u">glucides</div></div>' +
+      '<div class="mc f"><div class="v">'+p.fat+'g</div><div class="u">lipides</div></div>' +
+    '</div>' +
+    '<button class="btn btn-o" style="margin-top:12px;font-size:12.5px;width:100%" onclick="prefillProfileForm()">Modifier ces informations</button>';
+}
+
+function prefillProfileForm(){
+  const p = loadProfile();
+  document.getElementById('p-name').value = p.name||'';
+  document.getElementById('p-sex').value = p.sex||'f';
+  document.getElementById('p-age').value = p.age||'';
+  document.getElementById('p-height').value = p.height||'';
+  document.getElementById('p-weight').value = p.weight||'';
+  document.getElementById('p-goal').value = p.goal||'';
+  document.getElementById('p-activity').value = p.activity||'1.55';
+  document.getElementById('p-deficit').value = p.deficit||'0.70';
+  document.getElementById('p-prot-ratio').value = p.protRatio||'0.65';
+  document.querySelector('#page-profile').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+// ════════ CONSEILS PRATIQUES ════════
+const TIPS_DATA = [
+  {
+    id:1,
+    icon:"🌙",
+    title:"Elle saute le dîner — que faire ?",
+    color:"var(--blue-light)",
+    border:"var(--blue-soft)",
+    situations:[
+      {
+        q:"Elle n'a simplement pas faim le soir",
+        a:"C'est souvent le signe que la journée s'est bien passée. Ne pas se forcer. Un dîner sauté occasionnellement n'est pas un problème si les protéines de la journée sont atteintes. Boire un grand verre d'eau et une infusion suffisent.",
+        icon:"✅"
+      },
+      {
+        q:"Elle n'a pas faim mais sait qu'elle aura faim à minuit",
+        a:"Option dîner minimal en 5 minutes : 2 œufs durs + tomates cerises + concombre. Environ 200 kcal, 14g protéines, aucune préparation. Ou yaourt grec 0% + fruits rouges : 150 kcal, 15g protéines. Juste assez pour éviter le réveil nocturne.",
+        icon:"🥚"
+      },
+      {
+        q:"Elle saute le dîner souvent (3+ fois par semaine)",
+        a:"Vérifier que le déjeuner et la collation de 16h sont suffisants en protéines. Si les objectifs journaliers sont atteints, ce n'est pas grave. Si les protéines sont insuffisantes, augmenter légèrement le déjeuner de 30-40g de protéines en plus.",
+        icon:"⚠️"
+      },
+      {
+        q:"Elle rentre tard et n'a pas le courage de cuisiner",
+        a:"Préparer en avance le dimanche : œufs durs conservés 5 jours, portions de fromage blanc, légumes lavés coupés. Un dîner froid rapide vaut mieux que rien ou que du grignotage.",
+        icon:"📦"
+      }
+    ],
+    rule:"Règle d'or : ne jamais sauter le petit-déjeuner ET le dîner le même jour."
+  },
+  {
+    id:2,
+    icon:"🍫",
+    title:"Fringale incontrôlable — résister au grignotage",
+    color:"var(--orange-light)",
+    border:"var(--orange)",
+    situations:[
+      {
+        q:"Fringale soudaine à 16h (sucre, chips, biscuits)",
+        a:"C'est le signal que le déjeuner manquait de protéines ou que la collation n'a pas été prise. Avant de manger n'importe quoi : boire un grand verre d'eau froide et attendre 10 minutes. 80% du temps la fringale disparaît. Si elle persiste : manger la collation prévue.",
+        icon:"💧"
+      },
+      {
+        q:"Envie irrésistible de sucre après le repas",
+        a:"Le café ou le thé vert sans sucre coupe ce signal dans 70% des cas. Sinon : 3-4 carrés de chocolat noir 85%+ (environ 60 kcal) satisfont l'envie sans déclencher un pic d'insuline. Ne jamais se priver totalement — cela augmente les compulsions.",
+        icon:"☕"
+      },
+      {
+        q:"Elle grignote en rentrant avant même de s'asseoir",
+        a:"Ce mécanisme est automatique, pas lié à la faim réelle. Solution comportementale : en rentrant, boire d'abord un grand verre d'eau, se changer, puis évaluer si elle a vraiment faim. Ce délai de 5 minutes suffit souvent à couper le réflexe.",
+        icon:"🚪"
+      },
+      {
+        q:"Craquage total un soir — elle a tout mangé",
+        a:"Un craquage n'efface pas les progrès des jours précédents. Ne pas culpabiliser, ne pas se punir le lendemain en mangeant moins. Reprendre normalement le repas suivant. La régularité sur plusieurs semaines est ce qui compte, pas la perfection quotidienne.",
+        icon:"💪"
+      }
+    ],
+    rule:"Règle d'or : une collation protéinée à 16h prévient 80% des craquages du soir."
+  },
+  {
+    id:3,
+    icon:"⚖️",
+    title:"La balance ne bouge plus — plateau de poids",
+    color:"var(--green-light)",
+    border:"var(--green)",
+    situations:[
+      {
+        q:"Le poids stagne depuis 1 semaine",
+        a:"Normal et prévisible. Le corps retient de l'eau lors des premières adaptations. Ne pas changer quoi que ce soit pendant 10-12 jours. Le plateau est souvent suivi d'une chute plus nette. Mesurer aussi le tour de taille : il peut diminuer même si la balance ne bouge pas.",
+        icon:"📏"
+      },
+      {
+        q:"Stagnation depuis 2-3 semaines",
+        a:"Le métabolisme s'est adapté. Solutions : varier les sources de protéines cette semaine, augmenter légèrement l'activité physique (5 min de plus sur le vélo), ou faire un 'jour de relâche' contrôlé où on mange 200 kcal de plus — cela relance le métabolisme.",
+        icon:"🔄"
+      },
+      {
+        q:"Le poids remonte de 1-2 kg sans changer l'alimentation",
+        a:"C'est presque toujours de la rétention d'eau, pas de la graisse. Causes fréquentes : sel en excès, période prémenstruelle, stress élevé, moins de sommeil. Boire plus d'eau paradoxalement aide à éliminer la rétention. La prise réelle de 1 kg de graisse nécessite 7000 kcal en excès — impossible en quelques jours.",
+        icon:"💧"
+      },
+      {
+        q:"Perte très rapide les 2 premières semaines puis arrêt",
+        a:"Tout à fait normal. La perte rapide initiale est majoritairement de l'eau et du glycogène. La vraie perte de graisse commence après. Le rythme de 0,5 à 0,8 kg par semaine qui suit est le rythme sain et durable pour préserver la masse musculaire à 53 ans.",
+        icon:"📈"
+      }
+    ],
+    rule:"Règle d'or : peser toujours le matin à jeun, après les toilettes, même jour de la semaine."
+  },
+  {
+    id:4,
+    icon:"😫",
+    title:"Fatigue, manque d'énergie, tête qui tourne",
+    color:"var(--red-light)",
+    border:"var(--red-soft)",
+    situations:[
+      {
+        q:"Fatigue générale les premiers jours",
+        a:"Normal lors de l'adaptation au déficit calorique. Dure généralement 3-5 jours. S'assurer de boire 1,8L d'eau par jour — la déshydratation est souvent confondue avec la fatigue. Ne pas réduire davantage les calories si on est déjà en dessous de l'objectif.",
+        icon:"⏱️"
+      },
+      {
+        q:"Tête qui tourne après le sport du matin",
+        a:"Manque de glucides avant l'effort. Manger quelque chose avant le sport même si ce n'est pas le petit-déjeuner complet : 1 cuillère de flocons d'avoine ou 1 fruit. Les glucides avant l'effort ne nuisent pas au régime — ils évitent l'hypoglycémie.",
+        icon:"🏃"
+      },
+      {
+        q:"Manque d'énergie en milieu d'après-midi",
+        a:"Signal classique de manque de protéines ou de glucides complexes au déjeuner. Vérifier que le déjeuner contient bien une source de féculents IG bas (patate douce, quinoa, lentilles). Ces glucides lents évitent le coup de pompe de 15h.",
+        icon:"🌾"
+      },
+      {
+        q:"Difficultés à dormir, réveil nocturne",
+        a:"Peut être lié au déficit calorique si trop sévère, ou à la faim nocturne. Un petit dîner protéiné (fromage blanc ou œufs durs) avant le coucher aide à stabiliser la glycémie nocturne. La caséine du fromage blanc est une protéine lente — elle nourrit les muscles pendant le sommeil.",
+        icon:"🌙"
+      }
+    ],
+    rule:"Règle d'or : si la fatigue persiste plus d'une semaine, consulter un médecin avant de continuer."
+  },
+  {
+    id:5,
+    icon:"🚴",
+    title:"Sport et alimentation — bien combiner",
+    color:"#F0E8FF",
+    border:"#8060C0",
+    situations:[
+      {
+        q:"Elle fait du sport le matin à jeun — bon ou mauvais ?",
+        a:"30 minutes de sport modéré le matin peut se faire à jeun si elle le supporte bien. Si elle ressent des vertiges, manger 1 fruit ou quelques flocons d'avoine 20 min avant. Après le sport, le petit-déjeuner protéiné dans les 30-45 min est prioritaire pour la récupération musculaire.",
+        icon:"🌅"
+      },
+      {
+        q:"Elle a fait du sport — peut-elle manger plus ?",
+        a:"Oui, surtout en protéines. Une séance de 30 min justifie 20-30g de protéines supplémentaires pour la récupération, soit environ 100g de blanc de poulet ou 2 œufs en plus. Les calories supplémentaires vont directement à la reconstruction musculaire, pas au stockage.",
+        icon:"💪"
+      },
+      {
+        q:"Le vélo quotidien compte-t-il comme sport ?",
+        a:"Absolument. 40 minutes de vélo par jour (20 min aller + 20 min retour) représente environ 130 kcal brûlées et un travail cardiovasculaire quotidien. C'est l'une des meilleures activités pour la perte de poids à long terme car elle est régulière et intégrée au quotidien.",
+        icon:"🚴"
+      },
+      {
+        q:"Courbatures intenses — continuer ou se reposer ?",
+        a:"En cas de courbatures légères à modérées, continuer l'activité douce (vélo, marche) aide à récupérer plus vite. En cas de douleur forte, repos 1-2 jours et augmenter les protéines pour aider la réparation musculaire. Ne jamais forcer sur une douleur articulaire.",
+        icon:"🩺"
+      }
+    ],
+    rule:"Règle d'or : le vélo quotidien vaut autant que 3 séances de salle par semaine sur le long terme."
+  },
+  {
+    id:6,
+    icon:"🍽️",
+    title:"Repas en famille et sorties au restaurant",
+    color:"#FFF0E8",
+    border:"#C08040",
+    situations:[
+      {
+        q:"Repas de famille le dimanche — que choisir ?",
+        a:"Prioriser toujours la protéine principale (viande ou poisson grillé). Éviter les sauces grasses. Prendre une petite portion de féculent. Manger une grande salade en entrée coupe l'appétit. Un repas de famille un peu plus riche par semaine n'impacte pas les résultats si le reste de la semaine est tenu.",
+        icon:"👨‍👩‍👧"
+      },
+      {
+        q:"Restaurant — comment s'en sortir ?",
+        a:"Regarder le menu à l'avance si possible. Choisir : poisson grillé ou viande maigre, légumes ou salade, éviter les plats en sauce. Demander la sauce à part. Boire de l'eau pendant le repas. Ne pas finir son assiette si les portions sont grandes. Ne pas se priver totalement — manger avec plaisir reste important.",
+        icon:"🍴"
+      },
+      {
+        q:"Apéro avec des amis — tout est interdit ?",
+        a:"Non. Choisir des crudités, des olives, des noix plutôt que chips et biscuits salés. Un verre de vin blanc sec ou de champagne contient environ 80-90 kcal. Le gérer en mangeant un peu moins au dîner. L'important est de profiter socialement sans culpabilité excessive.",
+        icon:"🥂"
+      },
+      {
+        q:"Toute la famille mange des pâtes — elle fait quoi ?",
+        a:"Elle peut manger les mêmes pâtes en portion réduite (80g cuites) avec une grosse portion de protéines supplémentaire. Ou remplacer les pâtes par des courgettes en julienne (spirales) avec la même sauce — look identique, 10 fois moins de glucides. La famille ne verra pas la différence.",
+        icon:"🫙"
+      }
+    ],
+    rule:"Règle d'or : 80% de rigueur en semaine permet 20% de flexibilité le week-end sans perdre les résultats."
+  },
+  {
+    id:7,
+    icon:"💧",
+    title:"Hydratation — le point faible à corriger",
+    color:"#E8F4FF",
+    border:"#4080C0",
+    situations:[
+      {
+        q:"Elle oublie de boire — comment créer l'habitude ?",
+        a:"Méthode simple et prouvée : poser une bouteille de 1,5L visible sur le plan de travail le matin. Objectif : la finir avant 18h. Ajouter une deuxième bouteille pour la soirée. Les applications de rappel fonctionnent aussi mais la bouteille visible est la méthode la plus efficace.",
+        icon:"🫙"
+      },
+      {
+        q:"Elle ne supporte pas l'eau plate",
+        a:"Alternatives 0 kcal : eau gazeuse nature, infusion froide (thé vert froid, menthe), eau avec rondelles de citron ou concombre. Éviter les eaux aromatisées sucrées ou les sodas light qui entretiennent l'envie de sucre.",
+        icon:"🍋"
+      },
+      {
+        q:"Comment savoir si elle boit assez ?",
+        a:"Indicateur simple : les urines doivent être claires ou jaune pâle. Si elles sont foncées, elle est en déficit hydrique. En dessous de 1,5L par jour avec son niveau d'activité (vélo + sport), le métabolisme ralentit de 8 à 12% et la fatigue augmente.",
+        icon:"🔍"
+      },
+      {
+        q:"Elle boit beaucoup de café — ça compte ?",
+        a:"Le café hydrate mais moins que l'eau (effet légèrement diurétique). 2-3 cafés par jour sont acceptables. Au-delà, ils peuvent perturber le sommeil et augmenter le cortisol (hormone du stress liée au stockage des graisses). Compenser chaque café par un verre d'eau supplémentaire.",
+        icon:"☕"
+      }
+    ],
+    rule:"Règle d'or : 1 verre d'eau avant chaque repas. Simple, efficace, réduit la faim de 22%."
+  },
+  {
+    id:8,
+    icon:"🧠",
+    title:"Mental et motivation — les jours difficiles",
+    color:"#F0FFE8",
+    border:"var(--green)",
+    situations:[
+      {
+        q:"Elle se décourage — les résultats sont trop lents",
+        a:"La perte de graisse saine à 53 ans se fait à 0,5-0,8 kg par semaine. C'est 2 à 3 kg par mois. Invisible sur la balance jour après jour mais très visible en 6 semaines. Regarder des photos avant/après à 3 semaines d'intervalle plutôt que la balance quotidienne. Mesurer aussi le tour de taille et les vêtements.",
+        icon:"📸"
+      },
+      {
+        q:"Elle a craqué plusieurs jours d'affilée",
+        a:"Ne pas essayer de 'rattraper' en mangeant moins les jours suivants — cela crée un cycle craquage/restriction. Reprendre le programme normal dès le prochain repas, pas dès le lendemain matin. Un craquage de 3 jours sur 90 jours de programme représente 3% du total — ça ne change rien à l'objectif final.",
+        icon:"🔄"
+      },
+      {
+        q:"Elle trouve le régime trop contraignant",
+        a:"Signal important à entendre. Identifier ce qui est le plus contraignant et l'assouplir. Un programme suivi à 80% pendant 6 mois vaut infiniment mieux qu'un programme parfait suivi 3 semaines puis abandonné. La flexibilité est une stratégie, pas un échec.",
+        icon:"🤝"
+      },
+      {
+        q:"Son entourage ne soutient pas ou sabote ses efforts",
+        a:"Situation fréquente et difficile. Elle n'a pas à se justifier de ses choix alimentaires. Préparer ses repas en avance réduit les occasions de pression sociale. Communiquer clairement sur l'importance que ça a pour elle. L'objectif est sa santé, pas la validation de l'entourage.",
+        icon:"💬"
+      }
+    ],
+    rule:"Règle d'or : la régularité imparfaite bat la perfection éphémère. Toujours."
+  }
+];
+
+function renderTips(){
+  const container = document.getElementById('tips-container');
+  container.innerHTML = TIPS_DATA.map(tip=>`
+    <div class="card" style="margin-bottom:18px;border-left:4px solid ${tip.border}">
+      <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleTipSection(${tip.id})">
+        <span style="font-size:22px">${tip.icon}</span>
+        <span>${tip.title}</span>
+        <span style="margin-left:auto;font-size:14px;color:var(--muted)" id="tip-arrow-${tip.id}">▼</span>
+      </div>
+      <div id="tip-body-${tip.id}" style="display:block">
+        ${tip.situations.map((s,i)=>`
+          <div style="background:${tip.color};border:1px solid ${tip.border};border-radius:var(--rsm);padding:14px;margin-bottom:10px">
+            <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+              <span style="font-size:18px;flex-shrink:0">${s.icon}</span>
+              <div style="font-weight:700;font-size:13.5px;color:var(--dark)">${s.q}</div>
+            </div>
+            <div style="font-size:13px;line-height:1.65;color:var(--text);padding-left:28px">${s.a}</div>
+          </div>`).join('')}
+        <div style="background:var(--dark);color:var(--gold);padding:10px 14px;border-radius:var(--rsm);font-size:12.5px;font-weight:600;margin-top:4px">
+          ${tip.rule}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleTipSection(id){
+  const body = document.getElementById('tip-body-'+id);
+  const arrow = document.getElementById('tip-arrow-'+id);
+  const open = body.style.display !== 'none';
+  body.style.display = open ? 'none' : 'block';
+  arrow.textContent = open ? '▶' : '▼';
+}
+
+// ════════ CALENDRIER REPAS ════════
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth(); // 0-indexed
+let selectedCalDay = null;
+
+function calDateKey(y, m, d){
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+function getDayData(dateKey){
+  const raw = localStorage.getItem('nc_log_' + dateKey);
+  if(!raw) return null;
+  try { return JSON.parse(raw); } catch(e){ return null; }
+}
+
+function getDayTotals(entries){
+  return entries.reduce((a,e)=>({
+    kcal: a.kcal + (e.kcal||0),
+    prot: a.prot + (e.prot||0),
+    carb: a.carb + (e.carb||0),
+    fat:  a.fat  + (e.fat||0)
+  }), {kcal:0, prot:0, carb:0, fat:0});
+}
+
+function getDayStatus(totals){
+  if(!totals || totals.kcal === 0) return 'empty';
+  const pPct = totals.kcal > 0 ? Math.round((totals.prot*4/totals.kcal)*100) : 0;
+  if(pPct >= 60 && totals.kcal >= 900) return 'ok';
+  if(totals.kcal >= 600) return 'partial';
+  return 'low';
+}
+
+const STATUS_COLOR = {
+  ok:      'var(--green)',
+  partial: 'var(--gold)',
+  low:     'var(--red-soft)',
+  empty:   'var(--border)'
+};
+const STATUS_BG = {
+  ok:      'var(--green-light)',
+  partial: '#FEF8E8',
+  low:     'var(--red-light)',
+  empty:   'var(--cream)'
+};
+const STATUS_LABEL = {
+  ok:      '✅ Objectif atteint',
+  partial: '⚡ Partiel',
+  low:     '⚠️ Insuffisant',
+  empty:   '— Aucune donnée'
+};
+
+const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DAYS_FR = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+function renderCalendar(){
+  const label = document.getElementById('cal-month-label');
+  label.textContent = MONTHS_FR[calMonth] + ' ' + calYear;
+
+  const grid = document.getElementById('cal-grid');
+  const today = new Date();
+  const todayKey = calDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+  // First day of month (adjust for Mon-start week)
+  const firstDay = new Date(calYear, calMonth, 1);
+  let startDow = firstDay.getDay(); // 0=Sun
+  startDow = startDow === 0 ? 6 : startDow - 1; // Convert to Mon=0
+
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  let html = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">';
+
+  // Day headers
+  DAYS_FR.forEach(d => {
+    html += `<div style="text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 0">${d}</div>`;
+  });
+
+  // Empty cells before first day
+  for(let i = 0; i < startDow; i++){
+    html += '<div></div>';
+  }
+
+  // Day cells
+  for(let day = 1; day <= daysInMonth; day++){
+    const key = calDateKey(calYear, calMonth, day);
+    const entries = getDayData(key);
+    const totals = entries ? getDayTotals(entries) : null;
+    const status = getDayStatus(totals);
+    const isToday = key === todayKey;
+    const isSelected = key === selectedCalDay;
+    const isFuture = new Date(calYear, calMonth, day) > today;
+
+    const borderStyle = isToday ? '2px solid var(--dark)' : isSelected ? '2px solid var(--gold)' : '1px solid var(--border)';
+    const bgColor = isFuture ? 'white' : STATUS_BG[status];
+    const dotColor = isFuture ? 'transparent' : STATUS_COLOR[status];
+
+    html += `<div onclick="selectCalDay('${key}', ${day})"
+      style="background:${bgColor};border:${borderStyle};border-radius:10px;padding:6px 4px;
+             cursor:pointer;min-height:62px;position:relative;transition:all .15s;
+             ${isToday ? 'box-shadow:0 0 0 2px var(--dark);' : ''}"
+      onmouseenter="this.style.transform='scale(1.04)'"
+      onmouseleave="this.style.transform='scale(1)'">
+      <div style="text-align:center;font-size:13px;font-weight:${isToday?'800':'600'};
+                  color:${isToday?'var(--dark)':'var(--text)'};margin-bottom:4px">${day}</div>
+      ${!isFuture && totals && totals.kcal > 0 ? `
+        <div style="text-align:center">
+          <div style="font-size:10px;font-weight:700;color:${dotColor}">${Math.round(totals.kcal)}</div>
+          <div style="font-size:9.5px;color:var(--muted)">kcal</div>
+          <div style="width:6px;height:6px;border-radius:50%;background:${dotColor};margin:3px auto 0"></div>
+        </div>` : `
+        <div style="text-align:center;margin-top:4px">
+          <div style="width:6px;height:6px;border-radius:50%;background:${dotColor};margin:0 auto"></div>
+        </div>`}
+    </div>`;
+  }
+
+  html += '</div>';
+
+  // Monthly summary bar
+  let monthKcal=0, monthProt=0, monthCarb=0, monthFat=0, daysLogged=0;
+  for(let d=1; d<=daysInMonth; d++){
+    const k = calDateKey(calYear, calMonth, d);
+    const e = getDayData(k);
+    if(e && e.length > 0){
+      const t = getDayTotals(e);
+      monthKcal += t.kcal; monthProt += t.prot;
+      monthCarb += t.carb; monthFat += t.fat;
+      daysLogged++;
+    }
+  }
+
+  if(daysLogged > 0){
+    html += `<div class="card" style="margin-top:16px">
+      <div class="card-title">📊 Bilan ${MONTHS_FR[calMonth]} — ${daysLogged} jour(s) enregistré(s)</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div class="mc k"><div class="v">${Math.round(monthKcal/daysLogged)}</div><div class="u">kcal/jour</div><div class="l">Moyenne</div></div>
+        <div class="mc p"><div class="v">${Math.round(monthProt/daysLogged)}g</div><div class="u">protéines</div><div class="l">Moyenne/jour</div></div>
+        <div class="mc c"><div class="v">${Math.round(monthCarb/daysLogged)}g</div><div class="u">glucides</div><div class="l">Moyenne/jour</div></div>
+        <div class="mc f"><div class="v">${Math.round(monthFat/daysLogged)}g</div><div class="u">lipides</div><div class="l">Moyenne/jour</div></div>
+      </div>
+    </div>`;
+  }
+
+  grid.innerHTML = html;
+
+  // If a day is selected, re-render its detail
+  if(selectedCalDay) renderCalDayDetail(selectedCalDay);
+}
+
+function selectCalDay(key, day){
+  selectedCalDay = key;
+  // Re-render to update selection highlight
+  renderCalendar();
+  renderCalDayDetail(key);
+}
+
+function renderCalDayDetail(key){
+  const container = document.getElementById('cal-day-detail');
+  const entries = getDayData(key);
+  const [y, m, d] = key.split('-');
+  const dateLabel = `${parseInt(d)} ${MONTHS_FR[parseInt(m)-1]} ${y}`;
+
+  if(!entries || entries.length === 0){
+    container.innerHTML = `
+      <div class="card" style="border-left:3px solid var(--border)">
+        <div class="card-title">📅 ${dateLabel}</div>
+        <div style="color:var(--muted);font-size:13.5px;padding:8px 0">
+          Aucun repas enregistré ce jour.
+          ${key === calDateKey(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())
+            ? '<br><br><button class="btn btn-p" onclick="showPage(\'counter\')" style="margin-top:8px;font-size:13px">➕ Enregistrer mes repas d\'aujourd\'hui</button>'
+            : ''}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const totals = getDayTotals(entries);
+  const status = getDayStatus(totals);
+  const pPct = totals.kcal > 0 ? Math.round((totals.prot*4/totals.kcal)*100) : 0;
+  const cPct = totals.kcal > 0 ? Math.round((totals.carb*4/totals.kcal)*100) : 0;
+  const fPct = totals.kcal > 0 ? Math.round((totals.fat*9/totals.kcal)*100) : 0;
+
+  // Group by meal
+  const mealOrder = ['Petit-déjeuner','Déjeuner','Collation','Dîner'];
+  const byMeal = {};
+  entries.forEach(e => {
+    const meal = e.meal || 'Autre';
+    if(!byMeal[meal]) byMeal[meal] = [];
+    byMeal[meal].push(e);
+  });
+
+  const mealIcons = {'Petit-déjeuner':'🌅','Déjeuner':'☀️','Collation':'🕓','Dîner':'🌙','Autre':'🍽️'};
+
+  let html = `<div class="card" style="border-left:4px solid ${STATUS_COLOR[status]}">
+    <div class="card-title">📅 ${dateLabel} — <span style="color:${STATUS_COLOR[status]}">${STATUS_LABEL[status]}</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+      <div class="mc k"><div class="v">${Math.round(totals.kcal)}</div><div class="u">kcal</div><div class="l">/ 1295 obj.</div></div>
+      <div class="mc p"><div class="v">${Math.round(totals.prot)}g</div><div class="u">protéines</div><div class="l">${pPct}% des cal.</div></div>
+      <div class="mc c"><div class="v">${Math.round(totals.carb)}g</div><div class="u">glucides</div><div class="l">${cPct}% des cal.</div></div>
+      <div class="mc f"><div class="v">${Math.round(totals.fat)}g</div><div class="u">lipides</div><div class="l">${fPct}% des cal.</div></div>
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="bar-wrap"><div class="bar-lbl"><span>🥩 Protéines ${pPct}%</span><span>${Math.round(totals.prot)}g / 105g obj.</span></div><div class="bar"><div class="bar-fill fill-p" style="width:${Math.min(100,Math.round(totals.prot/130*100))}%"></div></div></div>
+      <div class="bar-wrap"><div class="bar-lbl"><span>🌾 Glucides ${cPct}%</span><span>${Math.round(totals.carb)}g / 75g obj.</span></div><div class="bar"><div class="bar-fill fill-c" style="width:${Math.min(100,Math.round(totals.carb/90*100))}%"></div></div></div>
+      <div class="bar-wrap"><div class="bar-lbl"><span>🫒 Lipides ${fPct}%</span><span>${Math.round(totals.fat)}g / 40g obj.</span></div><div class="bar"><div class="bar-fill fill-f" style="width:${Math.min(100,Math.round(totals.fat/50*100))}%"></div></div></div>
+    </div>`;
+
+  // Meals detail
+  [...mealOrder, ...Object.keys(byMeal).filter(m=>!mealOrder.includes(m))].forEach(meal=>{
+    if(!byMeal[meal]) return;
+    const mEntries = byMeal[meal];
+    const mTot = getDayTotals(mEntries);
+    html += `<div style="margin-bottom:12px">
+      <div style="font-weight:700;font-size:13.5px;color:var(--dark);margin-bottom:6px;display:flex;justify-content:space-between">
+        <span>${mealIcons[meal]||'🍽️'} ${meal}</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:500">${Math.round(mTot.kcal)} kcal · P${Math.round(mTot.prot)}g C${Math.round(mTot.carb)}g L${Math.round(mTot.fat)}g</span>
+      </div>
+      ${mEntries.map(e=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px">
+          <div>
+            <span style="font-weight:500">${e.name}</span>
+            <span style="margin-left:6px;background:var(--warm);border:1px solid var(--border);border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:700;color:var(--brown)">${e.qty}g</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <span class="badge bp">P ${(e.prot||0).toFixed(1)}g</span>
+            <span class="badge bc">C ${(e.carb||0).toFixed(1)}g</span>
+            <span class="badge bf">L ${(e.fat||0).toFixed(1)}g</span>
+            <span class="badge bk">${e.kcal||0} kcal</span>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+  container.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function calendarPrevMonth(){
+  calMonth--;
+  if(calMonth < 0){ calMonth = 11; calYear--; }
+  selectedCalDay = null;
+  document.getElementById('cal-day-detail').innerHTML = '';
+  renderCalendar();
+}
+
+function calendarNextMonth(){
+  calMonth++;
+  if(calMonth > 11){ calMonth = 0; calYear++; }
+  selectedCalDay = null;
+  document.getElementById('cal-day-detail').innerHTML = '';
+  renderCalendar();
+}
+
+function calendarGoToday(){
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  selectedCalDay = null;
+  document.getElementById('cal-day-detail').innerHTML = '';
+  renderCalendar();
+  // Auto-select today
+  setTimeout(()=>{
+    const key = calDateKey(calYear, calMonth, now.getDate());
+    selectCalDay(key, now.getDate());
+  }, 100);
+}
+
+// ════════ NAV ════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-i').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const nav=document.querySelector(`.nav-i[onclick="showPage('${id}')"]`);
+  if(nav)nav.classList.add('active');
+  const titles={dashboard:'Tableau de bord',counter:'⚡ Compteur Journalier',program:'Programme 15 jours',foods:'Base 300+ Aliments',fridge:'Mode Frigo',recipes:'👩‍🍳 Recettes Rapides',tips:'💡 Conseils Pratiques',coach:'Coach IA',calendar:'📅 Calendrier Repas',progress:'Ma Progression',profile:'Mes Besoins'};
+  document.getElementById('page-title').textContent=titles[id]||'';
+  if(id==='program')initProgram();
+  if(id==='foods')filterFoods();
+  if(id==='counter'){updateCounterUI();}
+  if(id==='recipes'){renderRecipes();}
+  if(id==='tips'){renderTips();}
+  if(id==='calendar'){renderCalendar();}
+  if(id==='profile'){renderCurrentProfile();prefillProfileForm();}
+  if(id==='progress')renderProgress();
+  closeSidebar();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+
+// ════════ INIT ════════
+(function(){const p=loadProfile();pushProfileToUI(p);})();
+
+renderProgress();
+updateCounterUI();
+filterFoods();
+</script>
+</body>
+</html>
